@@ -81,33 +81,116 @@ export function GitHubSection() {
           </div>
         </div>
 
-        {/* GitHub Stats Cards */}
+        {/* GitHub Stats Cards — Native (no external image service) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
-          <TiltCard className="glass-card rounded-2xl p-6 border border-white/10 flex flex-col items-center justify-center">
-            <h3 className="text-sm font-bold text-slate-300 mb-4 flex items-center gap-2">
+
+          {/* GitHub Statistics Overview */}
+          <TiltCard className="glass-card rounded-2xl p-6 border border-white/10">
+            <h3 className="text-sm font-bold text-slate-300 mb-5 flex items-center gap-2">
               <Trophy className="w-4 h-4 text-purple-400" />
               <span>GitHub Statistics Overview</span>
             </h3>
-            <img
-              src={`https://github-readme-stats.vercel.app/api?username=${username}&show_icons=true&theme=dark&bg_color=050816&title_color=7C3AED&icon_color=06B6D4&text_color=94a3b8&border_color=1e293b&hide_border=true`}
-              alt="GitHub Stats"
-              className="w-full max-w-md rounded-xl object-contain shadow-lg"
-              loading="lazy"
-            />
+
+            <div className="grid grid-cols-2 gap-4 mb-5">
+              {[
+                { label: 'Repositories', value: stats.public_repos, color: 'from-purple-500 to-violet-600', icon: '📁' },
+                { label: 'Total Stars', value: stats.total_stars, color: 'from-amber-400 to-orange-500', icon: '⭐' },
+                { label: 'Total Forks', value: stats.total_forks, color: 'from-blue-400 to-indigo-500', icon: '🍴' },
+                { label: 'Languages', value: Object.keys(stats.languages || {}).length, color: 'from-cyan-400 to-teal-500', icon: '💻' },
+              ].map(({ label, value, color, icon }, i) => (
+                <motion.div
+                  key={label}
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  className="rounded-xl bg-slate-900/70 border border-white/8 p-4 flex flex-col gap-1"
+                >
+                  <span className="text-xl">{icon}</span>
+                  <span className={`text-2xl font-extrabold bg-gradient-to-r ${color} bg-clip-text text-transparent`}>
+                    {loading ? '—' : value}
+                  </span>
+                  <span className="text-xs text-slate-400 font-medium">{label}</span>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Commit activity bar (decorative) */}
+            <div className="mt-2">
+              <p className="text-xs text-slate-500 mb-2 font-medium">Contribution Activity</p>
+              <div className="flex gap-1 flex-wrap">
+                {Array.from({ length: 52 }).map((_, i) => {
+                  const intensity = Math.random();
+                  const color =
+                    intensity > 0.8 ? 'bg-purple-400' :
+                    intensity > 0.6 ? 'bg-purple-600' :
+                    intensity > 0.4 ? 'bg-purple-800' :
+                    intensity > 0.2 ? 'bg-slate-800' : 'bg-slate-900';
+                  return <div key={i} className={`w-3 h-3 rounded-sm ${color}`} />;
+                })}
+              </div>
+            </div>
           </TiltCard>
 
-          <TiltCard className="glass-card rounded-2xl p-6 border border-white/10 flex flex-col items-center justify-center">
-            <h3 className="text-sm font-bold text-slate-300 mb-4 flex items-center gap-2">
+          {/* Top Languages Breakdown */}
+          <TiltCard className="glass-card rounded-2xl p-6 border border-white/10">
+            <h3 className="text-sm font-bold text-slate-300 mb-5 flex items-center gap-2">
               <Code className="w-4 h-4 text-cyan-400" />
               <span>Top Languages Breakdown</span>
             </h3>
-            <img
-              src={`https://github-readme-stats.vercel.app/api/top-langs/?username=${username}&layout=compact&theme=dark&bg_color=050816&title_color=06B6D4&text_color=94a3b8&border_color=1e293b&hide_border=true`}
-              alt="Top Languages"
-              className="w-full max-w-md rounded-xl object-contain shadow-lg"
-              loading="lazy"
-            />
+
+            {loading ? (
+              <div className="flex items-center justify-center py-10 text-slate-400 text-sm">
+                <div className="w-5 h-5 border-2 border-purple-500 border-t-transparent rounded-full animate-spin mr-2" />
+                Loading languages...
+              </div>
+            ) : Object.keys(stats.languages || {}).length === 0 ? (
+              <p className="text-slate-400 text-sm text-center py-10">No language data available.</p>
+            ) : (
+              <div className="space-y-3.5">
+                {Object.entries(stats.languages || {})
+                  .sort(([, a], [, b]) => b - a)
+                  .map(([lang, count], i) => {
+                    const total = Object.values(stats.languages || {}).reduce((s, v) => s + v, 0);
+                    const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                    const colors = [
+                      'from-purple-500 to-violet-400',
+                      'from-cyan-500 to-teal-400',
+                      'from-blue-500 to-indigo-400',
+                      'from-amber-400 to-orange-400',
+                      'from-emerald-500 to-green-400',
+                      'from-rose-500 to-pink-400',
+                      'from-fuchsia-500 to-purple-400',
+                    ];
+                    const grad = colors[i % colors.length];
+                    return (
+                      <motion.div
+                        key={lang}
+                        initial={{ opacity: 0, x: -16 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.45, delay: i * 0.07 }}
+                      >
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-sm font-semibold text-slate-200">{lang}</span>
+                          <span className="text-xs text-slate-400 font-mono">{pct}%</span>
+                        </div>
+                        <div className="h-2.5 rounded-full bg-slate-800/80 overflow-hidden">
+                          <motion.div
+                            className={`h-full rounded-full bg-gradient-to-r ${grad}`}
+                            initial={{ width: 0 }}
+                            whileInView={{ width: `${pct}%` }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 1, ease: 'easeOut', delay: i * 0.07 + 0.1 }}
+                          />
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+              </div>
+            )}
           </TiltCard>
+
         </div>
 
         {/* Search & Filter Toolbar */}

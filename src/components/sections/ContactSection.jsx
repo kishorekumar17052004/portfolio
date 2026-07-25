@@ -1,33 +1,59 @@
 import { useState, useRef } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
+import emailjs from '@emailjs/browser';
+import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PERSONAL_INFO } from '../../data/portfolioData.js';
 import { TiltCard } from '../ui/TiltCard.jsx';
 import { GithubIcon, LinkedinIcon } from '../common/SocialIcons.jsx';
+
+// ─── EmailJS Credentials ───────────────────────────────────────────────────
+// 1. Go to https://www.emailjs.com and sign up
+// 2. Add Gmail service  → copy Service ID  → paste below
+// 3. Create email template → copy Template ID → paste below
+// 4. Account → copy Public Key → paste below
+const EMAILJS_SERVICE_ID  = 'service_g08wx3a';
+const EMAILJS_TEMPLATE_ID = 'template_mjjrcbl';
+const EMAILJS_PUBLIC_KEY  = 'Xz8UD7r2o60wxXYkx';
+// ──────────────────────────────────────────────────────────────────────────
 
 export function ContactSection() {
   const formRef = useRef(null);
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setSubmitting(true);
+    setError('');
 
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name:  formData.name,
+          from_email: formData.email,
+          subject:    formData.subject || 'Portfolio Contact',
+          message:    formData.message,
+          to_email:   PERSONAL_INFO.email,
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+
       setSubmitted(true);
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 }
-      });
+      confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
       setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setSubmitted(false), 6000);
-    }, 1000);
+      setTimeout(() => setSubmitted(false), 7000);
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      setError('Failed to send message. Please email me directly at ' + PERSONAL_INFO.email);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -131,7 +157,14 @@ export function ContactSection() {
               {submitted && (
                 <div className="mb-6 p-4 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 flex items-center gap-3 text-sm">
                   <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />
-                  <span>Thank you! Your message has been sent. I will get back to you shortly.</span>
+                  <span>Message sent! I'll get back to you at <strong>{formData.email || 'your email'}</strong> very soon. 🎉</span>
+                </div>
+              )}
+
+              {error && (
+                <div className="mb-6 p-4 rounded-xl bg-rose-950/80 border border-rose-500/40 text-rose-300 flex items-start gap-3 text-sm">
+                  <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                  <span>{error}</span>
                 </div>
               )}
 
