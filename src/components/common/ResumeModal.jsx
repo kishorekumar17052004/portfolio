@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download, ExternalLink, FileText } from 'lucide-react';
 
-export function ResumeModal({ isOpen, onClose, pdfUrl = '/resume/resume.pdf' }) {
+export function ResumeModal({ isOpen, onClose, pdfUrl = '/resume/Kishorekumar_A_Updated_Resume.pdf' }) {
   return (
     <AnimatePresence>
       {isOpen && (
@@ -28,7 +28,7 @@ export function ResumeModal({ isOpen, onClose, pdfUrl = '/resume/resume.pdf' }) 
               <div className="flex items-center gap-3">
                 <a
                   href={pdfUrl}
-                  download="Kishorekumar_A_Resume.pdf"
+                  download="Kishorekumar_A_Updated_Resume.pdf"
                   className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-500 rounded-lg transition-all shadow-lg shadow-purple-600/30"
                 >
                   <Download className="w-4 h-4" />

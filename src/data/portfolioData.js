@@ -1,3 +1,5 @@
+import { Code2, Cpu, Shield } from "lucide-react";
+
 export const PERSONAL_INFO = {
   name: "Kishorekumar A",
   title: "Frontend Developer | React Developer | MERN Stack Developer",
@@ -6,8 +8,6 @@ export const PERSONAL_INFO = {
     "React Developer",
     "MERN Stack Developer",
     "Building Modern Web Applications",
-    "Cyber Security Enthusiast",
-    "AI Tech Explorer"
   ],
   tagline: "Building fast, scalable, modern web applications with React and the MERN Stack.",
   summary: "Results-driven Frontend Developer with expertise in React.js, JavaScript (ES6+), component-based architecture, Firebase, REST APIs, responsive UI engineering, performance optimization, and scalable frontend development. Passionate about integrating AI capabilities, modern 3D web experiences, and robust cybersecurity principles into sleek digital products.",
@@ -16,7 +16,7 @@ export const PERSONAL_INFO = {
   location: "Tamil Nadu, India",
   github: "https://github.com/kishorekumar17052004",
   linkedin: "https://www.linkedin.com/in/kishorekumar-a-b547b43b3/",
-  resumePdf: "/resume/resume.pdf",
+  resumePdf: "/resume/Kishorekumar_A_Updated_Resume.pdf",
 };
 
 export const FEATURED_PROJECTS = [
@@ -206,4 +206,18 @@ export const SERVICES = [
     description: "Integrating Firebase Authentication, Firestore databases, real-time sync, and security rules for serverless web applications.",
     icon: "Database"
   }
+];
+
+
+export const services = [
+  {
+    icon: Code2,
+    title: "Full Stack Apps",
+    desc: "React • Node.js • MongoDB",
+  },
+  {
+    icon: Cpu,
+    title: "Modern UI/UX",
+    desc: "Tailwind • Framer Motion • Three.js",
+  },
 ];

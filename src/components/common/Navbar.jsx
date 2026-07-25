@@ -160,7 +160,7 @@ export function Navbar({ onOpenResume }) {
           {/* View Resume Button */}
           <button
             onClick={onOpenResume}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-purple-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/30 rounded-lg transition-all"
+            className="flex items-center gap-1.5 px-3.5 py-px text-xs font-semibold text-purple-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/30 rounded-lg transition-all"
           >
             <FileText className="w-3.5 h-3.5 text-purple-400" />
             <span>View Resume</span>
