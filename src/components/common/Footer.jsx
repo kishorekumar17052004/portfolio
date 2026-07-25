@@ -73,8 +73,8 @@ export function Footer() {
               </a>
 
               <a
-                href="/resume/Kishorekumar_A_Updated_Resume.pdf"
-                download="Kishorekumar_A_Updated_Resume.pdf"
+                href="/resume/Kishorekumar_A_Resume_ATS_Frontend.pdf"
+                download="Kishorekumar_A_Resume_ATS_Frontend.pdf"
                 className="flex items-center gap-2 px-4 py-3 rounded-xl bg-purple-700/30 border border-purple-500/30 text-purple-300 hover:bg-purple-700/50 text-sm font-bold transition-all"
               >
                 <Download className="w-4 h-4" />

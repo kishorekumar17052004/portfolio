@@ -57,7 +57,7 @@ export function App() {
       <ResumeModal
         isOpen={isResumeOpen}
         onClose={() => setIsResumeOpen(false)}
-        pdfUrl="/resume/Kishorekumar_A_Updated_Resume.pdf"
+        pdfUrl="/resume/Kishorekumar_A_Resume_ATS_Frontend.pdf"
       />
     </div>
   );

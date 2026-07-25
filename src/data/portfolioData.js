@@ -16,7 +16,7 @@ export const PERSONAL_INFO = {
   location: "Tamil Nadu, India",
   github: "https://github.com/kishorekumar17052004",
   linkedin: "https://www.linkedin.com/in/kishorekumar-a-b547b43b3/",
-  resumePdf: "/resume/Kishorekumar_A_Updated_Resume.pdf",
+  resumePdf: "/resume/Kishorekumar_A_Resume_ATS_Frontend.pdf",
 };
 
 export const FEATURED_PROJECTS = [
