@@ -32,28 +32,22 @@ export function Navbar({ onOpenResume }: NavbarProps) {
   ];
 
   const handleNavLinkClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (!href.startsWith('#')) {
-      return;
-    }
-
     event.preventDefault();
     setMobileMenuOpen(false);
 
     const targetId = href.replace('#', '');
     const targetElement = document.getElementById(targetId);
 
-    if (!targetElement) {
-      window.history.replaceState({}, '', href);
-      return;
-    }
+    if (targetElement) {
+      const headerOffset = 90;
+      const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+      const offsetPosition = elementPosition - headerOffset;
 
-    window.setTimeout(() => {
-      targetElement.scrollIntoView({
+      window.scrollTo({
+        top: offsetPosition,
         behavior: 'smooth',
-        block: 'start',
       });
-      window.history.replaceState({}, '', href);
-    }, 120);
+    }
   };
 
   useEffect(() => {

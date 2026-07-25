@@ -10,14 +10,12 @@ export function HeroSection({ onOpenResume }) {
   return (
     <section id="hero" className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden">
       <BackgroundParticles />
-      {/* Ambient Radial Background Glows */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/15 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-20 left-10 w-[350px] h-[350px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(100vw,780px)] h-[min(100vw,780px)] bg-purple-600/25 rounded-full blur-[120px] pointer-events-none z-[1]" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(80vw,520px)] h-[min(80vw,520px)] bg-cyan-500/15 rounded-full blur-[90px] pointer-events-none z-[1]" />
 
-      {/* 3D showcase — centered behind hero content */}
       <motion.div
         initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -32,27 +30,25 @@ export function HeroSection({ onOpenResume }) {
         </div>
       </motion.div>
 
-      {/* Darken only behind left copy so centered 3D stays vivid */}
       <div
         className="absolute inset-0 z-[2] pointer-events-none bg-[radial-gradient(ellipse_85%_75%_at_22%_50%,#050816_0%,rgba(5,8,22,0.55)_42%,transparent_72%)]"
         aria-hidden
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="relative max-w-3xl flex flex-col items-center lg:items-start text-center lg:text-left"
+            className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left"
           >
-            {/* Status Pill Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-950/60 border border-purple-500/40 text-purple-300 text-xs font-semibold mb-6 shadow-lg shadow-purple-950/50 backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
               <span className="text-white">Available for Hire & Full-Time Roles</span>
               <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
             </div>
 
-            {/* Main Greeting & Name */}
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-4 leading-none">
               Hi, I'm <br />
               <span className="gradient-text-purple-blue drop-shadow-lg">
@@ -60,19 +56,15 @@ export function HeroSection({ onOpenResume }) {
               </span>
             </h1>
 
-            {/* Dynamic Typewriter Title */}
             <div className="text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-300 mb-6 h-12 flex items-center justify-center lg:justify-start gap-2">
               <TypingText titles={PERSONAL_INFO.typingTitles} />
             </div>
 
-            {/* Professional Tagline & Summary Snippet */}
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mb-8 leading-relaxed font-light">
               {PERSONAL_INFO.tagline} Empowering businesses with ultra-responsive user interfaces, robust architecture, modern 3D graphics, AI telemetry dashboards, and security-first frontend design.
             </p>
 
-            {/* Action Buttons Grid */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10 w-full sm:w-auto">
-              {/* Download Resume Button */}
               <MagneticButton
                 href={PERSONAL_INFO.resumePdf}
                 download="Kishorekumar_A_Resume.pdf"
@@ -82,7 +74,6 @@ export function HeroSection({ onOpenResume }) {
                 <span>Download Resume</span>
               </MagneticButton>
 
-              {/* View Projects Button */}
               <MagneticButton
                 href="#projects"
                 className="flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-slate-200 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 rounded-xl transition-all shadow-lg"
@@ -91,7 +82,6 @@ export function HeroSection({ onOpenResume }) {
                 <ArrowRight className="w-4 h-4 text-cyan-400" />
               </MagneticButton>
 
-              {/* Contact Me */}
               <MagneticButton
                 href="#contact"
                 className="flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-purple-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/30 rounded-xl transition-all"
@@ -100,7 +90,6 @@ export function HeroSection({ onOpenResume }) {
                 <span>Contact Me</span>
               </MagneticButton>
 
-              {/* Hire Me */}
               <button
                 onClick={onOpenResume}
                 className="flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-cyan-300 hover:text-white bg-cyan-950/40 hover:bg-cyan-900/60 border border-cyan-500/30 rounded-xl transition-all"
@@ -110,7 +99,6 @@ export function HeroSection({ onOpenResume }) {
               </button>
             </div>
 
-            {/* Quick Metrics Bar */}
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 w-full max-w-lg">
               <div>
                 <div className="text-2xl font-extrabold text-white">B.Tech IT</div>
@@ -126,7 +114,6 @@ export function HeroSection({ onOpenResume }) {
               </div>
             </div>
 
-            {/* Feature highlights — foreground, paired with background 3D */}
             <div className="hidden lg:flex flex-wrap gap-3 mt-8 w-full max-w-xl">
               <div className="glass-card px-4 py-2 rounded-xl border border-purple-500/40 flex items-center gap-2 text-xs font-semibold text-purple-300 shadow-xl">
                 <Code2 className="w-4 h-4 text-purple-400" />
@@ -142,6 +129,9 @@ export function HeroSection({ onOpenResume }) {
               </div>
             </div>
           </motion.div>
+
+          <div className="hidden lg:block lg:col-span-5 min-h-[320px]" aria-hidden />
+        </div>
       </div>
     </section>
   );
