@@ -60,7 +60,7 @@ function ParticleField({ count = 1200 }) {
 
 export function BackgroundParticles() {
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
       <Canvas camera={{ position: [0, 0, 15], fov: 60 }} gl={{ antialias: false, alpha: true }}>
         <ParticleField count={800} />
       </Canvas>

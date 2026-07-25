@@ -3,25 +3,47 @@ import { Download, ArrowRight, Mail, Briefcase, Sparkles, Shield, Cpu, Code2 } f
 import { PERSONAL_INFO } from '../../data/portfolioData.js';
 import { TypingText } from '../ui/TypingText.jsx';
 import { Logo3D } from '../3d/Logo3D.jsx';
+import { BackgroundParticles } from '../3d/BackgroundParticles.jsx';
 import { MagneticButton } from '../common/MagneticButton.jsx';
 
 export function HeroSection({ onOpenResume }) {
   return (
     <section id="hero" className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden">
+      <BackgroundParticles />
       {/* Ambient Radial Background Glows */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/15 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-20 left-10 w-[350px] h-[350px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(100vw,780px)] h-[min(100vw,780px)] bg-purple-600/25 rounded-full blur-[120px] pointer-events-none z-[1]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(80vw,520px)] h-[min(80vw,520px)] bg-cyan-500/15 rounded-full blur-[90px] pointer-events-none z-[1]" />
+
+      {/* 3D showcase — centered behind hero content */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1, ease: 'easeOut', delay: 0.2 }}
+        className="absolute inset-0 z-[1] pointer-events-none flex items-center justify-center"
+        aria-hidden
+      >
+        <div className="relative w-[min(95vw,440px)] h-[min(95vw,440px)] sm:w-[520px] sm:h-[520px] lg:w-[640px] lg:h-[640px] xl:w-[720px] xl:h-[720px]">
+          <div className="absolute inset-0 rounded-full border-2 border-dashed border-purple-500/40 animate-[spin_20s_linear_infinite]" />
+          <div className="absolute inset-4 rounded-full border border-cyan-400/35 animate-[spin_15s_linear_infinite_reverse]" />
+          <Logo3D className="w-full h-full" />
+        </div>
+      </motion.div>
+
+      {/* Darken only behind left copy so centered 3D stays vivid */}
+      <div
+        className="absolute inset-0 z-[2] pointer-events-none bg-[radial-gradient(ellipse_85%_75%_at_22%_50%,#050816_0%,rgba(5,8,22,0.55)_42%,transparent_72%)]"
+        aria-hidden
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Text Left Column */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left"
+            className="relative max-w-3xl flex flex-col items-center lg:items-start text-center lg:text-left"
           >
             {/* Status Pill Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-950/60 border border-purple-500/40 text-purple-300 text-xs font-semibold mb-6 shadow-lg shadow-purple-950/50 backdrop-blur-md">
@@ -103,54 +125,23 @@ export function HeroSection({ onOpenResume }) {
                 <div className="text-xs text-slate-400">Clean Architecture</div>
               </div>
             </div>
-          </motion.div>
 
-          {/* Interactive 3D Canvas Showcase Column */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: 'easeOut', delay: 0.2 }}
-            className="lg:col-span-5 flex flex-col items-center justify-center relative"
-          >
-            {/* Outer Glowing Hexagon Frame */}
-            <div className="relative w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] flex items-center justify-center">
-              {/* Spinning Ambient Ring */}
-              <div className="absolute inset-0 rounded-full border-2 border-dashed border-purple-500/30 animate-[spin_20s_linear_infinite]" />
-              <div className="absolute inset-4 rounded-full border border-cyan-400/20 animate-[spin_15s_linear_infinite_reverse]" />
-              
-              {/* 3D Custom Logo Canvas */}
-              <Logo3D className="w-full h-full" />
-
-              {/* Floating Feature Badges */}
-              <motion.div
-                animate={{ y: [-6, 6, -6] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-2 -left-2 glass-card px-4 py-2 rounded-xl border border-purple-500/40 flex items-center gap-2 text-xs font-semibold text-purple-300 shadow-xl"
-              >
+            {/* Feature highlights — foreground, paired with background 3D */}
+            <div className="hidden lg:flex flex-wrap gap-3 mt-8 w-full max-w-xl">
+              <div className="glass-card px-4 py-2 rounded-xl border border-purple-500/40 flex items-center gap-2 text-xs font-semibold text-purple-300 shadow-xl">
                 <Code2 className="w-4 h-4 text-purple-400" />
                 <span>React.js & MERN Expert</span>
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [6, -6, 6] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -bottom-2 -right-2 glass-card px-4 py-2 rounded-xl border border-cyan-400/40 flex items-center gap-2 text-xs font-semibold text-cyan-300 shadow-xl"
-              >
+              </div>
+              <div className="glass-card px-4 py-2 rounded-xl border border-cyan-400/40 flex items-center gap-2 text-xs font-semibold text-cyan-300 shadow-xl">
                 <Shield className="w-4 h-4 text-cyan-400" />
                 <span>AI & Cyber Security</span>
-              </motion.div>
-
-              <motion.div
-                animate={{ x: [-5, 5, -5] }}
-                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute top-1/2 -right-6 glass-card px-3 py-1.5 rounded-lg border border-blue-500/40 flex items-center gap-1.5 text-[11px] font-semibold text-blue-300 shadow-lg"
-              >
+              </div>
+              <div className="glass-card px-3 py-1.5 rounded-lg border border-blue-500/40 flex items-center gap-1.5 text-[11px] font-semibold text-blue-300 shadow-lg">
                 <Cpu className="w-3.5 h-3.5 text-blue-400" />
                 <span>Three.js 3D</span>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
-        </div>
       </div>
     </section>
   );

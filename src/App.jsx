@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { BackgroundParticles } from './components/3d/BackgroundParticles.jsx';
 import { Navbar } from './components/common/Navbar.jsx';
 import { HeroSection } from './components/sections/HeroSection.jsx';
 import { AboutSection } from './components/sections/AboutSection.jsx';
@@ -33,9 +32,6 @@ export function App() {
         className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-purple-600 via-blue-500 to-cyan-400 z-50 origin-left"
         style={{ scaleX }}
       />
-
-      {/* 3D Background Particles */}
-      <BackgroundParticles />
 
       {/* Sticky Glass Navbar */}
       <Navbar onOpenResume={() => setIsResumeOpen(true)} />
