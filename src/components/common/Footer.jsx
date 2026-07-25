@@ -89,9 +89,6 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} <strong className="text-slate-400">Kishorekumar A</strong>. All rights reserved.
           </p>
-          <p>
-            Built with <span className="text-purple-400 font-bold">React</span>, <span className="text-cyan-400 font-bold">Three.js</span> & <span className="text-blue-400 font-bold">Framer Motion</span>
-          </p>
         </div>
       </div>
     </footer>

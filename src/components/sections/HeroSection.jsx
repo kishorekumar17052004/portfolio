@@ -36,7 +36,7 @@ export function HeroSection({ onOpenResume }) {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -63,71 +63,6 @@ export function HeroSection({ onOpenResume }) {
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mb-8 leading-relaxed font-light">
               {PERSONAL_INFO.tagline} Empowering businesses with ultra-responsive user interfaces, robust architecture, modern 3D graphics, AI telemetry dashboards, and security-first frontend design.
             </p>
-
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10 w-full sm:w-auto">
-              <MagneticButton
-                href={PERSONAL_INFO.resumePdf}
-                download="Kishorekumar_A_Resume.pdf"
-                className="flex items-center gap-2.5 px-6 py-3.5 text-sm font-bold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 rounded-xl shadow-xl shadow-purple-600/30 hover:shadow-cyan-500/40 hover:scale-[1.03] transition-all"
-              >
-                <Download className="w-4 h-4" />
-                <span>Download Resume</span>
-              </MagneticButton>
-
-              <MagneticButton
-                href="#projects"
-                className="flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-slate-200 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 rounded-xl transition-all shadow-lg"
-              >
-                <span>View Projects</span>
-                <ArrowRight className="w-4 h-4 text-cyan-400" />
-              </MagneticButton>
-
-              <MagneticButton
-                href="#contact"
-                className="flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-purple-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/30 rounded-xl transition-all"
-              >
-                <Mail className="w-4 h-4 text-purple-400" />
-                <span>Contact Me</span>
-              </MagneticButton>
-
-              <button
-                onClick={onOpenResume}
-                className="flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-cyan-300 hover:text-white bg-cyan-950/40 hover:bg-cyan-900/60 border border-cyan-500/30 rounded-xl transition-all"
-              >
-                <Briefcase className="w-4 h-4 text-cyan-400" />
-                <span>Hire Me</span>
-              </button>
-            </div>
-
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 w-full max-w-lg">
-              <div>
-                <div className="text-2xl font-extrabold text-white">B.Tech IT</div>
-                <div className="text-xs text-slate-400">SRG Engg (2022-26)</div>
-              </div>
-              <div>
-                <div className="text-2xl font-extrabold text-cyan-400">3+</div>
-                <div className="text-xs text-slate-400">Featured Apps</div>
-              </div>
-              <div>
-                <div className="text-2xl font-extrabold text-purple-400">100%</div>
-                <div className="text-xs text-slate-400">Clean Architecture</div>
-              </div>
-            </div>
-
-            <div className="hidden lg:flex flex-wrap gap-3 mt-8 w-full max-w-xl">
-              <div className="glass-card px-4 py-2 rounded-xl border border-purple-500/40 flex items-center gap-2 text-xs font-semibold text-purple-300 shadow-xl">
-                <Code2 className="w-4 h-4 text-purple-400" />
-                <span>React.js & MERN Expert</span>
-              </div>
-              <div className="glass-card px-4 py-2 rounded-xl border border-cyan-400/40 flex items-center gap-2 text-xs font-semibold text-cyan-300 shadow-xl">
-                <Shield className="w-4 h-4 text-cyan-400" />
-                <span>AI & Cyber Security</span>
-              </div>
-              <div className="glass-card px-3 py-1.5 rounded-lg border border-blue-500/40 flex items-center gap-1.5 text-[11px] font-semibold text-blue-300 shadow-lg">
-                <Cpu className="w-3.5 h-3.5 text-blue-400" />
-                <span>Three.js 3D</span>
-              </div>
-            </div>
           </motion.div>
 
           <div className="hidden lg:block lg:col-span-5 min-h-[320px]" aria-hidden />

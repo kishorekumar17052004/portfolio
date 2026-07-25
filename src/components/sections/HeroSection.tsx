@@ -84,7 +84,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
                 href="#projects"
                 className="flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-slate-200 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 rounded-xl transition-all shadow-lg"
               >
-                <span>View Projects</span>
+                <span>View Project</span>
                 <ArrowRight className="w-4 h-4 text-cyan-400" />
               </MagneticButton>
 
@@ -100,8 +100,8 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
                 onClick={onOpenResume}
                 className="flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-cyan-300 hover:text-white bg-cyan-950/40 hover:bg-cyan-900/60 border border-cyan-500/30 rounded-xl transition-all"
               >
-                <Briefcase className="w-4 h-4 text-cyan-400" />
-                <span>Hire Me</span>
+                {/* <Briefcase className="w-4 h-4 text-cyan-400" />
+                <span>Hire Me</span> */}
               </button>
             </div>
 
