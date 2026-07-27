@@ -7,6 +7,13 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     target: 'es2020',
+    modulePreload: {
+      resolveDependencies(_filename, dependencies, { hostType }) {
+        if (hostType !== 'html') return dependencies;
+
+        return dependencies.filter((dependency) => !dependency.startsWith('assets/three-'));
+      },
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {

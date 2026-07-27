@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Navbar } from './components/common/Navbar.jsx';
 import { HeroSection } from './components/sections/HeroSection.jsx';
 import { AboutSection } from './components/sections/AboutSection.jsx';
@@ -22,14 +22,24 @@ function SectionFallback() {
 
 export function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [shouldLoadResume, setShouldLoadResume] = useState(false);
+  const scrollProgressRef = useRef(null);
+
+  const openResume = () => {
+    setShouldLoadResume(true);
+    setIsResumeOpen(true);
+  };
 
   useEffect(() => {
     let frame = 0;
 
     const update = () => {
       const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-      setScrollProgress(window.scrollY / maxScroll);
+      const progress = Math.min(window.scrollY / maxScroll, 1);
+
+      if (scrollProgressRef.current) {
+        scrollProgressRef.current.style.transform = `scaleX(${progress})`;
+      }
     };
 
     const handleScroll = () => {
@@ -51,15 +61,16 @@ export function App() {
   return (
     <div className="relative min-h-screen bg-[#050816] text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] selection:bg-purple-600 selection:text-white">
       <div
+        ref={scrollProgressRef}
         className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-purple-600 via-blue-500 to-cyan-400 z-50 origin-left"
-        style={{ transform: `scaleX(${Math.min(scrollProgress, 1)})` }}
+        style={{ transform: 'scaleX(0)' }}
       />
 
-      <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+      <Navbar onOpenResume={openResume} />
 
       <main className="relative z-10">
-        <HeroSection onOpenResume={() => setIsResumeOpen(true)} />
-        <AboutSection onOpenResume={() => setIsResumeOpen(true)} />
+        <HeroSection onOpenResume={openResume} />
+        <AboutSection onOpenResume={openResume} />
         <SkillsSection />
 
         <Suspense fallback={<SectionFallback />}>
@@ -73,13 +84,17 @@ export function App() {
         </Suspense>
       </main>
 
-      <Footer onOpenResume={() => setIsResumeOpen(true)} />
+      <Footer onOpenResume={openResume} />
 
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-        pdfUrl="/resume/Kishorekumar_A_Resume_ATS_Frontend.pdf"
-      />
+      {shouldLoadResume && (
+        <Suspense fallback={null}>
+          <ResumeModal
+            isOpen={isResumeOpen}
+            onClose={() => setIsResumeOpen(false)}
+            pdfUrl="/resume/Kishorekumar_A_Resume_ATS_Frontend.pdf"
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

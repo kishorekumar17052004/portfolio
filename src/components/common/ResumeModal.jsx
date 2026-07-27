@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'framer-motion';
 import { X, Download, ExternalLink, FileText } from 'lucide-react';
 
 export function ResumeModal({ isOpen, onClose, pdfUrl = '/resume/Kishorekumar_A_Resume_ATS_Frontend.pdf' }) {
@@ -44,6 +45,7 @@ export function ResumeModal({ isOpen, onClose, pdfUrl = '/resume/Kishorekumar_A_
                 </a>
                 <button
                   onClick={onClose}
+                  aria-label="Close resume"
                   className="p-2 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 rounded-lg transition-colors"
                 >
                   <X className="w-5 h-5" />
