@@ -11,21 +11,21 @@ import { PERSONAL_INFO } from '../../data/portfolioData.js';
 import { Logo3D } from '../3d/Logo3D.jsx';
 import { GithubIcon, LinkedinIcon } from './SocialIcons.jsx';
 
+const NAV_LINKS = [
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Certificates', href: '#certificates' },
+  { name: 'GitHub', href: '#github' },
+  { name: 'Services', href: '#services' },
+  { name: 'Contact', href: '#contact' },
+];
+
 export function Navbar({ onOpenResume }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
-
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Certificates', href: '#certificates' },
-    { name: 'GitHub', href: '#github' },
-    { name: 'Services', href: '#services' },
-    { name: 'Contact', href: '#contact' },
-  ];
 
   const handleNavLinkClick = (event, href) => {
     if (!href.startsWith('#')) {
@@ -56,7 +56,7 @@ export function Navbar({ onOpenResume }) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
-      const sections = navLinks.map((link) => link.href.substring(1));
+      const sections = NAV_LINKS.map((link) => link.href.substring(1));
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -84,12 +84,12 @@ export function Navbar({ onOpenResume }) {
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 min-[1500px]:grid min-[1500px]:grid-cols-[minmax(250px,1fr)_auto_minmax(350px,1fr)] min-[1500px]:items-center min-[1500px]:gap-10">
         {/* Brand Logo with 3D Canvas */}
         <a
           href="#hero"
           onClick={(event) => handleNavLinkClick(event, '#hero')}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-3 group min-[1500px]:justify-self-start"
         >
           <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-purple-900/30 border border-purple-500/30 group-hover:border-cyan-400/50 transition-colors shadow-lg shadow-purple-500/20">
             <Logo3D className="w-8 h-8" />
@@ -106,8 +106,8 @@ export function Navbar({ onOpenResume }) {
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-900/50 p-1.5 rounded-full border border-white/5 backdrop-blur-md">
-          {navLinks.map((link) => {
+        <nav className="hidden min-[1500px]:flex items-center gap-1 bg-slate-900/50 p-1.5 rounded-full border border-white/5 backdrop-blur-md min-[1500px]:justify-self-center">
+          {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             return (
               <a
@@ -134,7 +134,7 @@ export function Navbar({ onOpenResume }) {
         </nav>
 
         {/* Right CTA Actions & Social Icons */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden min-[1500px]:flex items-center gap-3 min-[1500px]:justify-self-end">
           {/* Social Quick Links */}
           <div className="flex items-center gap-2 border-r border-white/10 pr-3">
             <a
@@ -180,7 +180,7 @@ export function Navbar({ onOpenResume }) {
         {/* Mobile Hamburger Toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 text-slate-300 hover:text-white bg-slate-800/80 rounded-lg"
+          className="ml-auto min-[1500px]:hidden p-2 text-slate-300 hover:text-white bg-slate-800/80 rounded-lg"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -193,10 +193,10 @@ export function Navbar({ onOpenResume }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-[#0a0f24] border-b border-white/10 px-6 py-6"
+            className="min-[1500px]:hidden bg-[#0a0f24] border-b border-white/10 px-6 py-6"
           >
             <div className="flex flex-col gap-3">
-              {navLinks.map((link) => (
+              {NAV_LINKS.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
