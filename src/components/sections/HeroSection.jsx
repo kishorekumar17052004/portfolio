@@ -1,15 +1,32 @@
-import { motion } from 'framer-motion';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Download, ArrowRight, Mail, Sparkles, Code2, Cpu } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData.js';
 import { TypingText } from '../ui/TypingText.jsx';
-import { Logo3D } from '../3d/Logo3D.jsx';
-import { BackgroundParticles } from '../3d/BackgroundParticles.jsx';
 import { services } from '../../data/portfolioData.js';
 
+const LazyLogo3D = lazy(() => import('../3d/Logo3D.jsx').then((module) => ({ default: module.Logo3D })));
+const LazyBackgroundParticles = lazy(() => import('../3d/BackgroundParticles.jsx').then((module) => ({ default: module.BackgroundParticles })));
+
 export function HeroSection({ onOpenResume }) {
+  const [showVisuals, setShowVisuals] = useState(false);
+
+  useEffect(() => {
+    const start = window.requestIdleCallback ? window.requestIdleCallback(() => setShowVisuals(true)) : window.setTimeout(() => setShowVisuals(true), 120);
+    return () => {
+      if (window.cancelIdleCallback) {
+        window.cancelIdleCallback(start);
+      } else {
+        clearTimeout(start);
+      }
+    };
+  }, []);
   return (
     <section id="hero" className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden">
-      <BackgroundParticles />
+      {showVisuals ? (
+        <Suspense fallback={null}>
+          <LazyBackgroundParticles />
+        </Suspense>
+      ) : null}
 
       {/* Ambient glow blobs */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600/12 rounded-full blur-[140px] pointer-events-none" />
@@ -17,19 +34,20 @@ export function HeroSection({ onOpenResume }) {
       <div className="absolute top-20 left-10 w-[300px] h-[300px] bg-blue-600/8 rounded-full blur-[120px] pointer-events-none" />
 
       {/* 3D Logo background (centered, subtle) */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.85 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, ease: 'easeOut', delay: 0.2 }}
+      <div
         className="absolute inset-0 z-[1] pointer-events-none flex items-center justify-end pr-8 lg:pr-16"
         aria-hidden
       >
         <div className="relative w-[min(80vw,480px)] h-[min(80vw,480px)] sm:w-[520px] sm:h-[520px] opacity-30">
           <div className="absolute inset-0 rounded-full border-2 border-dashed border-purple-500/40 animate-[spin_20s_linear_infinite]" />
           <div className="absolute inset-4 rounded-full border border-cyan-400/35 animate-[spin_15s_linear_infinite_reverse]" />
-          <Logo3D className="w-full h-full" />
+          {showVisuals ? (
+            <Suspense fallback={null}>
+              <LazyLogo3D className="w-full h-full" />
+            </Suspense>
+          ) : null}
         </div>
-      </motion.div>
+      </div>
 
       {/* Left gradient overlay to separate text from avatar */}
       <div
@@ -45,12 +63,7 @@ export function HeroSection({ onOpenResume }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center min-h-[calc(100vh-12rem)]">
 
           {/* ── LEFT COLUMN — Text Content ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="flex flex-col items-center lg:items-start text-center lg:text-left"
-          >
+          <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
             {/* Available badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-950/60 border border-purple-500/40 text-purple-300 text-xs font-semibold mb-6 shadow-lg shadow-purple-950/50 backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
@@ -79,10 +92,8 @@ export function HeroSection({ onOpenResume }) {
             {/* Service pills */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mb-10 w-full">
               {services.map(({ icon: Icon, title, desc }) => (
-                <motion.div
+                <div
                   key={title}
-                  whileHover={{ y: -5, scale: 1.02 }}
-                  transition={{ duration: 0.25 }}
                   className="group rounded-2xl border border-white/10
                    bg-white/5 backdrop-blur-xl
                    p-5 hover:border-cyan-400/40
@@ -95,7 +106,7 @@ export function HeroSection({ onOpenResume }) {
                     <h3 className="font-semibold text-white">{title}</h3>
                   </div>
                   <p className="text-sm text-slate-400">{desc}</p>
-                </motion.div>
+                </div>
               ))}
             </div>
 
@@ -117,15 +128,10 @@ export function HeroSection({ onOpenResume }) {
                 <ArrowRight className="w-4 h-4 text-cyan-400" />
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* ── RIGHT COLUMN — Avatar Image ── */}
-          <motion.div
-            initial={{ opacity: 0, x: 60, scale: 0.9 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ duration: 1, ease: 'easeOut', delay: 0.3 }}
-            className="hidden lg:flex items-center justify-center relative"
-          >
+          <div className="hidden lg:flex items-center justify-center relative">
             {/* Outer glow ring */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <div className="w-[420px] h-[420px] rounded-full bg-purple-600/15 blur-[80px]" />
@@ -136,34 +142,18 @@ export function HeroSection({ onOpenResume }) {
             <div className="absolute w-[380px] h-[380px] rounded-full border border-cyan-400/20 animate-[spin_18s_linear_infinite_reverse]" />
 
             {/* Floating tech badges */}
-            <motion.div
-              animate={{ y: [-8, 8, -8] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-purple-900/80 border border-purple-400/40 text-purple-200 text-xs font-bold backdrop-blur-md shadow-lg"
-            >
+            <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-purple-900/80 border border-purple-400/40 text-purple-200 text-xs font-bold backdrop-blur-md shadow-lg">
               ⚛️ React.js
-            </motion.div>
-            <motion.div
-              animate={{ y: [8, -8, 8] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-              className="absolute top-8 right-0 px-3 py-1.5 rounded-full bg-cyan-900/80 border border-cyan-400/40 text-cyan-200 text-xs font-bold backdrop-blur-md shadow-lg"
-            >
+            </div>
+            <div className="absolute top-8 right-0 px-3 py-1.5 rounded-full bg-cyan-900/80 border border-cyan-400/40 text-cyan-200 text-xs font-bold backdrop-blur-md shadow-lg">
               🌐 MERN Stack
-            </motion.div>
-            <motion.div
-              animate={{ y: [-6, 6, -6] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-              className="absolute bottom-16 left-0 px-3 py-1.5 rounded-full bg-blue-900/80 border border-blue-400/40 text-blue-200 text-xs font-bold backdrop-blur-md shadow-lg"
-            >
+            </div>
+            <div className="absolute bottom-16 left-0 px-3 py-1.5 rounded-full bg-blue-900/80 border border-blue-400/40 text-blue-200 text-xs font-bold backdrop-blur-md shadow-lg">
               🔥 Firebase
-            </motion.div>
-            <motion.div
-              animate={{ y: [6, -6, 6] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-              className="absolute bottom-8 right-4 px-3 py-1.5 rounded-full bg-emerald-900/80 border border-emerald-400/40 text-emerald-200 text-xs font-bold backdrop-blur-md shadow-lg"
-            >
+            </div>
+            <div className="absolute bottom-8 right-4 px-3 py-1.5 rounded-full bg-emerald-900/80 border border-emerald-400/40 text-emerald-200 text-xs font-bold backdrop-blur-md shadow-lg">
               🤖 AI/ML
-            </motion.div>
+            </div>
 
             {/* Avatar card */}
             <div className="relative w-[340px] h-[400px] rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-purple-900/40 backdrop-blur-sm">
@@ -186,7 +176,7 @@ export function HeroSection({ onOpenResume }) {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>

@@ -1,19 +1,20 @@
-import { Suspense, lazy, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Navbar } from './components/common/Navbar.jsx';
 import { HeroSection } from './components/sections/HeroSection.jsx';
 import { AboutSection } from './components/sections/AboutSection.jsx';
 import { SkillsSection } from './components/sections/SkillsSection.jsx';
 import { Footer } from './components/common/Footer.jsx';
-import { ResumeModal } from './components/common/ResumeModal.jsx';
+import { createLazySection } from './components/common/LazySection.jsx';
 
-const ProjectsSection = lazy(() => import('./components/sections/ProjectsSection.jsx').then((module) => ({ default: module.ProjectsSection })));
-const ExperienceSection = lazy(() => import('./components/sections/ExperienceSection.jsx').then((module) => ({ default: module.ExperienceSection })));
-const EducationSection = lazy(() => import('./components/sections/EducationSection.jsx').then((module) => ({ default: module.EducationSection })));
-const CertificationsSection = lazy(() => import('./components/sections/CertificationsSection.jsx').then((module) => ({ default: module.CertificationsSection })));
-const GitHubSection = lazy(() => import('./components/sections/GitHubSection.jsx').then((module) => ({ default: module.GitHubSection })));
-const ServicesSection = lazy(() => import('./components/sections/ServicesSection.jsx').then((module) => ({ default: module.ServicesSection })));
-const ContactSection = lazy(() => import('./components/sections/ContactSection.jsx').then((module) => ({ default: module.ContactSection })));
+const ResumeModal = lazy(() => import('./components/common/ResumeModal.jsx').then((module) => ({ default: module.ResumeModal })));
+
+const LazyProjectsSection = createLazySection(() => import('./components/sections/ProjectsSection.jsx').then((module) => ({ default: module.ProjectsSection })));
+const LazyExperienceSection = createLazySection(() => import('./components/sections/ExperienceSection.jsx').then((module) => ({ default: module.ExperienceSection })));
+const LazyEducationSection = createLazySection(() => import('./components/sections/EducationSection.jsx').then((module) => ({ default: module.EducationSection })));
+const LazyCertificationsSection = createLazySection(() => import('./components/sections/CertificationsSection.jsx').then((module) => ({ default: module.CertificationsSection })));
+const LazyGitHubSection = createLazySection(() => import('./components/sections/GitHubSection.jsx').then((module) => ({ default: module.GitHubSection })));
+const LazyServicesSection = createLazySection(() => import('./components/sections/ServicesSection.jsx').then((module) => ({ default: module.ServicesSection })));
+const LazyContactSection = createLazySection(() => import('./components/sections/ContactSection.jsx').then((module) => ({ default: module.ContactSection })));
 
 function SectionFallback() {
   return <div className="h-64" />;
@@ -21,20 +22,37 @@ function SectionFallback() {
 
 export function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const [scrollProgress, setScrollProgress] = useState(0);
 
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
-    restDelta: 0.001,
-  });
+  useEffect(() => {
+    let frame = 0;
+
+    const update = () => {
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      setScrollProgress(window.scrollY / maxScroll);
+    };
+
+    const handleScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        update();
+        frame = 0;
+      });
+    };
+
+    update();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   return (
     <div className="relative min-h-screen bg-[#050816] text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] selection:bg-purple-600 selection:text-white">
-      <motion.div
+      <div
         className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-purple-600 via-blue-500 to-cyan-400 z-50 origin-left"
-        style={{ scaleX: reduceMotion ? 1 : scaleX }}
+        style={{ transform: `scaleX(${Math.min(scrollProgress, 1)})` }}
       />
 
       <Navbar onOpenResume={() => setIsResumeOpen(true)} />
@@ -45,13 +63,13 @@ export function App() {
         <SkillsSection />
 
         <Suspense fallback={<SectionFallback />}>
-          <ProjectsSection />
-          <ExperienceSection />
-          <EducationSection />
-          <CertificationsSection />
-          <GitHubSection />
-          <ServicesSection />
-          <ContactSection />
+          <LazyProjectsSection />
+          <LazyExperienceSection />
+          <LazyEducationSection />
+          <LazyCertificationsSection />
+          <LazyGitHubSection />
+          <LazyServicesSection />
+          <LazyContactSection />
         </Suspense>
       </main>
 

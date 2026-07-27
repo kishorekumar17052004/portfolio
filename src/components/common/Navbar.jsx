@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   FileText,
   Download,
@@ -8,8 +7,23 @@ import {
   Sparkles
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData.js';
-import { Logo3D } from '../3d/Logo3D.jsx';
 import { GithubIcon, LinkedinIcon } from './SocialIcons.jsx';
+
+function LogoMark() {
+  return (
+    <svg viewBox="0 0 80 80" className="w-8 h-8" aria-hidden="true">
+      <rect x="10" y="10" width="60" height="60" rx="18" fill="url(#logoGradient)" />
+      <path d="M25 26h12l8 10-8 10H25l8-10-8-10Z" fill="#fff" opacity="0.95" />
+      <path d="M43 26h12l-8 10 8 10H43l-8-10 8-10Z" fill="#cbd5e1" opacity="0.9" />
+      <defs>
+        <linearGradient id="logoGradient" x1="10" y1="10" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#8b5cf6" />
+          <stop offset="100%" stopColor="#06b6d4" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
 
 const NAV_LINKS = [
   { name: 'About', href: '#about' },
@@ -102,7 +116,7 @@ export function Navbar({ onOpenResume }) {
           className="flex items-center gap-3 group min-[1500px]:justify-self-start"
         >
           <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-purple-900/30 border border-purple-500/30 group-hover:border-cyan-400/50 transition-colors shadow-lg shadow-purple-500/20">
-            <Logo3D className="w-8 h-8" />
+            <LogoMark />
           </div>
           <div className="flex flex-col">
             <span className="font-extrabold text-lg text-white tracking-wide group-hover:text-cyan-400 transition-colors flex items-center gap-1.5 whitespace-nowrap">
@@ -131,11 +145,7 @@ export function Navbar({ onOpenResume }) {
                 }`}
               >
                 {isActive && (
-                  <motion.div
-                    layoutId="activeTab"
-                    className="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full shadow-md shadow-purple-500/30 -z-10"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full shadow-md shadow-purple-500/30 -z-10" />
                 )}
                 {link.name}
               </a>
@@ -197,14 +207,8 @@ export function Navbar({ onOpenResume }) {
       </div>
 
       {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="min-[1500px]:hidden bg-[#0a0f24] border-b border-white/10 px-6 py-6"
-          >
+      {mobileMenuOpen && (
+        <div className="min-[1500px]:hidden bg-[#0a0f24] border-b border-white/10 px-6 py-6">
             <div className="flex flex-col gap-3">
               {NAV_LINKS.map((link) => (
                 <a
@@ -238,9 +242,8 @@ export function Navbar({ onOpenResume }) {
                 </a>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </header>
   );
 }

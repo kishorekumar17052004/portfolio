@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Cpu, Layers, Database, Wrench, ChevronRight } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../../data/portfolioData.js';
 
@@ -50,15 +49,9 @@ function getLevelLabel(level) {
   return 'Intermediate';
 }
 
-function SkillBar({ name, level, bar, accent, delay = 0 }) {
+function SkillBar({ name, level, bar, accent }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -16 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.45, delay }}
-      className="group"
-    >
+    <div className="group">
       <div className="flex items-center justify-between mb-1.5">
         <span className="text-sm font-semibold text-slate-200 group-hover:text-white transition-colors">{name}</span>
         <div className="flex items-center gap-2">
@@ -67,31 +60,24 @@ function SkillBar({ name, level, bar, accent, delay = 0 }) {
         </div>
       </div>
       <div className="h-2 rounded-full bg-slate-800/80 overflow-hidden">
-        <motion.div
+        <div
           className={`h-full rounded-full bg-gradient-to-r ${bar}`}
-          initial={{ width: 0 }}
-          whileInView={{ width: `${level}%` }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.1, ease: 'easeOut', delay: delay + 0.1 }}
           style={{
+            width: `${level}%`,
             boxShadow: `0 0 12px rgba(139,92,246,0.4)`,
           }}
         />
       </div>
-    </motion.div>
+    </div>
   );
 }
 
-function SkillCard({ catGroup, config, idx }) {
+function SkillCard({ catGroup, config }) {
   const [hovered, setHovered] = useState(false);
   const Icon = config.icon;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.55, delay: idx * 0.12 }}
+    <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="relative rounded-2xl overflow-hidden transition-all duration-500"
@@ -109,11 +95,10 @@ function SkillCard({ catGroup, config, idx }) {
       <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${config.gradient}`} />
 
       {/* Card inner glow on hover */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none"
-        animate={{ opacity: hovered ? 1 : 0 }}
-        transition={{ duration: 0.4 }}
+      <div
+        className="absolute inset-0 pointer-events-none transition-opacity duration-400"
         style={{
+          opacity: hovered ? 1 : 0,
           background: `radial-gradient(ellipse 80% 60% at 50% 0%, ${config.glow} 0%, transparent 70%)`,
         }}
       />
@@ -159,7 +144,7 @@ function SkillCard({ catGroup, config, idx }) {
           ))}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -181,13 +166,7 @@ export function SkillsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col items-center text-center mb-12"
-        >
+        <div className="flex flex-col items-center text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyan-300 text-xs font-semibold mb-3">
             <Cpu className="w-3.5 h-3.5 text-cyan-400" />
             <span>Technical Proficiency</span>
@@ -199,16 +178,10 @@ export function SkillsSection() {
           <p className="text-slate-400 text-sm mt-4 max-w-lg">
             A snapshot of my core technical skills, built through real-world projects, internships, and continuous self-learning.
           </p>
-        </motion.div>
+        </div>
 
         {/* Category Filter Pills */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="flex flex-wrap items-center justify-center gap-2.5 mb-12"
-        >
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
           {categories.map((cat) => {
             const isActive = activeCategory === cat;
             const config = cat !== 'All' ? CATEGORY_CONFIG[cat] : null;
@@ -228,18 +201,10 @@ export function SkillsSection() {
               </button>
             );
           })}
-        </motion.div>
+        </div>
 
         {/* Skill Cards Grid */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
-          >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredCategories.map((catGroup, idx) => {
               const config = CATEGORY_CONFIG[catGroup.category] || CATEGORY_CONFIG['Tools & Libraries'];
               return (
@@ -247,12 +212,10 @@ export function SkillsSection() {
                   key={catGroup.category}
                   catGroup={catGroup}
                   config={config}
-                  idx={idx}
                 />
               );
             })}
-          </motion.div>
-        </AnimatePresence>
+          </div>
 
       </div>
     </section>

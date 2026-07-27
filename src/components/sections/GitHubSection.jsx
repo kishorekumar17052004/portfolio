@@ -1,10 +1,18 @@
+import { memo, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Star, GitFork, Search, Filter, Calendar, ExternalLink, Code, Trophy, Flame } from 'lucide-react';
 import { useGitHub } from '../../hooks/useGitHub.js';
 import { TiltCard } from '../ui/TiltCard.jsx';
 import { GithubIcon } from '../common/SocialIcons.jsx';
 
-export function GitHubSection() {
+const PLACEHOLDER_STATS = [
+  { label: 'Repositories', value: '—', color: 'from-purple-500 to-violet-600', icon: '📁' },
+  { label: 'Total Stars', value: '—', color: 'from-amber-400 to-orange-500', icon: '⭐' },
+  { label: 'Total Forks', value: '—', color: 'from-blue-400 to-indigo-500', icon: '🍴' },
+  { label: 'Languages', value: '—', color: 'from-cyan-400 to-teal-500', icon: '💻' },
+];
+
+export const GitHubSection = memo(function GitHubSection() {
   const {
     repos,
     loading,
@@ -17,7 +25,16 @@ export function GitHubSection() {
     stats,
   } = useGitHub();
 
-  const username = "kishorekumar17052004";
+  const username = 'kishorekumar17052004';
+
+  const statCards = useMemo(() => {
+    return [
+      { label: 'Repositories', value: stats.public_repos, color: 'from-purple-500 to-violet-600', icon: '📁' },
+      { label: 'Total Stars', value: stats.total_stars, color: 'from-amber-400 to-orange-500', icon: '⭐' },
+      { label: 'Total Forks', value: stats.total_forks, color: 'from-blue-400 to-indigo-500', icon: '🍴' },
+      { label: 'Languages', value: Object.keys(stats.languages || {}).length, color: 'from-cyan-400 to-teal-500', icon: '💻' },
+    ];
+  }, [stats]);
 
   return (
     <section id="github" className="py-24 relative overflow-hidden">
@@ -92,12 +109,7 @@ export function GitHubSection() {
             </h3>
 
             <div className="grid grid-cols-2 gap-4 mb-5">
-              {[
-                { label: 'Repositories', value: stats.public_repos, color: 'from-purple-500 to-violet-600', icon: '📁' },
-                { label: 'Total Stars', value: stats.total_stars, color: 'from-amber-400 to-orange-500', icon: '⭐' },
-                { label: 'Total Forks', value: stats.total_forks, color: 'from-blue-400 to-indigo-500', icon: '🍴' },
-                { label: 'Languages', value: Object.keys(stats.languages || {}).length, color: 'from-cyan-400 to-teal-500', icon: '💻' },
-              ].map(({ label, value, color, icon }, i) => (
+              {(loading ? PLACEHOLDER_STATS : statCards).map(({ label, value, color, icon }, i) => (
                 <motion.div
                   key={label}
                   initial={{ opacity: 0, scale: 0.85 }}
@@ -303,4 +315,4 @@ export function GitHubSection() {
       </div>
     </section>
   );
-}
+});

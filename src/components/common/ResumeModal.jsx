@@ -1,4 +1,3 @@
-import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download, ExternalLink, FileText } from 'lucide-react';
 
 export function ResumeModal({ isOpen, onClose, pdfUrl = '/resume/Kishorekumar_A_Resume_ATS_Frontend.pdf' }) {
