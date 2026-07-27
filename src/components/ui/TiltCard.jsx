@@ -1,29 +1,52 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
-export function TiltCard({ children, className = "" }) {
+export function TiltCard({ children, className = '' }) {
   const cardRef = useRef(null);
+  const frameRef = useRef(null);
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
   const [spotlightPos, setSpotlightPos] = useState({ x: -100, y: -100 });
 
-  const handleMouseMove = (e) => {
+  useEffect(() => {
+    return () => {
+      if (frameRef.current) {
+        cancelAnimationFrame(frameRef.current);
+      }
+    };
+  }, []);
+
+  const updateTilt = (clientX, clientY) => {
     if (!cardRef.current) return;
+
     const rect = cardRef.current.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
+    const mouseX = clientX - rect.left;
+    const mouseY = clientY - rect.top;
 
-    const rX = ((mouseY - height / 2) / height) * -12;
-    const rY = ((mouseX - width / 2) / width) * 12;
+    if (frameRef.current) {
+      cancelAnimationFrame(frameRef.current);
+    }
 
-    setRotateX(rX);
-    setRotateY(rY);
-    setSpotlightPos({ x: mouseX, y: mouseY });
+    frameRef.current = requestAnimationFrame(() => {
+      const rX = ((mouseY - height / 2) / height) * -12;
+      const rY = ((mouseX - width / 2) / width) * 12;
+
+      setRotateX(rX);
+      setRotateY(rY);
+      setSpotlightPos({ x: mouseX, y: mouseY });
+    });
+  };
+
+  const handleMouseMove = (e) => {
+    updateTilt(e.clientX, e.clientY);
   };
 
   const handleMouseLeave = () => {
+    if (frameRef.current) {
+      cancelAnimationFrame(frameRef.current);
+    }
     setRotateX(0);
     setRotateY(0);
     setSpotlightPos({ x: -100, y: -100 });
@@ -35,11 +58,10 @@ export function TiltCard({ children, className = "" }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       animate={{ rotateX, rotateY }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      style={{ transformStyle: "preserve-3d" }}
+      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+      style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
       className={`relative overflow-hidden ${className}`}
     >
-      {/* Dynamic Spotlight Glow Effect */}
       <div
         className="pointer-events-none absolute -inset-px transition-opacity duration-300 opacity-0 group-hover:opacity-100"
         style={{

@@ -46,7 +46,7 @@ export function TypingText({
       <span className="gradient-text-purple-blue font-extrabold">
         {titles[titleIndex]?.substring(0, subIndex)}
       </span>
-      <span className="ml-1 w-[3px] h-8 bg-cyan-400 animate-pulse rounded-full" />
+      <span className="ml-1 w-0.75 h-8 bg-cyan-400 animate-pulse rounded-full" />
     </span>
   );
 }

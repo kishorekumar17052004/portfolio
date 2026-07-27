@@ -1,7 +1,6 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, MeshWobbleMaterial } from '@react-three/drei';
-import * as THREE from 'three';
 
 function AbstractLogoScene() {
   const groupRef = useRef(null);
@@ -128,19 +127,39 @@ function AbstractLogoScene() {
 }
 
 export function Logo3D({ className = "w-48 h-48" }) {
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setIsReady(!mediaQuery.matches);
+    update();
+
+    mediaQuery.addEventListener?.('change', update);
+    return () => mediaQuery.removeEventListener?.('change', update);
+  }, []);
+
+  const pixelRatio = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;
+
   return (
     <div className={`relative ${className}`}>
-      <Canvas
-        camera={{ position: [0, 0, 6], fov: 50 }}
-        gl={{ antialias: true, alpha: true }}
-      >
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[10, 10, 5]} intensity={1.5} color="#7C3AED" />
-        <pointLight position={[-10, -10, -5]} intensity={1.2} color="#06B6D4" />
-        <Float speed={2} rotationIntensity={0.5} floatIntensity={0.5}>
-          <AbstractLogoScene />
-        </Float>
-      </Canvas>
+      {isReady ? (
+        <Canvas
+          camera={{ position: [0, 0, 6], fov: 50 }}
+          dpr={pixelRatio}
+          gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}
+        >
+          <ambientLight intensity={0.6} />
+          <directionalLight position={[10, 10, 5]} intensity={1.5} color="#7C3AED" />
+          <pointLight position={[-10, -10, -5]} intensity={1.2} color="#06B6D4" />
+          <Float speed={2} rotationIntensity={0.5} floatIntensity={0.5}>
+            <AbstractLogoScene />
+          </Float>
+        </Canvas>
+      ) : (
+        <div className="w-full h-full rounded-full bg-gradient-to-br from-purple-600/20 to-cyan-500/20" />
+      )}
     </div>
   );
 }
