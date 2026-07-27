@@ -84,7 +84,7 @@ export function Navbar({ onOpenResume }) {
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 min-[1500px]:grid min-[1500px]:grid-cols-[minmax(250px,1fr)_auto_minmax(350px,1fr)] min-[1500px]:items-center min-[1500px]:gap-10">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between min-[1500px]:grid min-[1500px]:grid-cols-[minmax(250px,1fr)_auto_minmax(350px,1fr)] min-[1500px]:gap-10">
         {/* Brand Logo with 3D Canvas */}
         <a
           href="#hero"
