@@ -162,7 +162,7 @@ export function HeroSection({ onOpenResume }) {
               <div className="absolute inset-0 bg-gradient-to-r from-[#050816]/40 via-transparent to-transparent z-10 pointer-events-none" />
 
               <img
-                src="/hero-avatar.jpg"
+                src="/hero-avatar.png"
                 alt="Kishorekumar A - Frontend Developer"
                 className="w-full h-full object-cover object-top"
               />
