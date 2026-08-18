@@ -24,7 +24,7 @@ export function ServicesSection() {
   };
 
   return (
-    <section id="services" className="py-24 relative overflow-hidden bg-slate-950/40">
+    <section className="py-24 relative overflow-hidden bg-slate-950/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}

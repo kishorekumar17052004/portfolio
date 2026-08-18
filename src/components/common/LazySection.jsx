@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useRef, useState, lazy } from 'react';
 
-export function LazySection({ component: Component, fallback = null, rootMargin = '220px 0px' }) {
+export function LazySection({ component: Component, fallback = null, rootMargin = '220px 0px', id, className }) {
   const [shouldRender, setShouldRender] = useState(false);
   const ref = useRef(null);
 
@@ -28,7 +28,7 @@ export function LazySection({ component: Component, fallback = null, rootMargin 
   }, [rootMargin]);
 
   return (
-    <div ref={ref}>
+    <div ref={ref} id={id} className={className}>
       {shouldRender ? (
         <Suspense fallback={fallback}>
           <Component />
@@ -43,6 +43,6 @@ export function LazySection({ component: Component, fallback = null, rootMargin 
 export function createLazySection(importer, fallback = null) {
   const LazyComponent = lazy(importer);
   return function LazyLoadedSection(props) {
-    return <LazySection component={() => <LazyComponent {...props} />} fallback={fallback} />;
+    return <LazySection id={props.id} className={props.className} component={() => <LazyComponent {...props} />} fallback={fallback} />;
   };
 }

@@ -64,12 +64,7 @@ export function HeroSection({ onOpenResume }) {
 
           {/* ── LEFT COLUMN — Text Content ── */}
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-            {/* Available badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-950/60 border border-purple-500/40 text-purple-300 text-xs font-semibold mb-6 shadow-lg shadow-purple-950/50 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span className="text-white">Available for Hire &amp; Full-Time Roles</span>
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-            </div>
+
 
             {/* Heading */}
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-4 leading-none">
@@ -169,7 +164,6 @@ export function HeroSection({ onOpenResume }) {
 
               {/* Bottom info chip */}
               <div className="absolute bottom-4 left-4 right-4 z-20 px-4 py-3 rounded-2xl bg-[#050816]/80 backdrop-blur-xl border border-white/10 flex items-center gap-3">
-                <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
                 <div>
                   <p className="text-white font-bold text-sm">Kishorekumar A</p>
                   <p className="text-slate-400 text-xs">MERN Stack Developer • Open to Work</p>

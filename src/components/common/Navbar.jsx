@@ -11,17 +11,7 @@ import { GithubIcon, LinkedinIcon } from './SocialIcons.jsx';
 
 function LogoMark() {
   return (
-    <svg viewBox="0 0 80 80" className="w-8 h-8" aria-hidden="true">
-      <rect x="10" y="10" width="60" height="60" rx="18" fill="url(#logoGradient)" />
-      <path d="M25 26h12l8 10-8 10H25l8-10-8-10Z" fill="#fff" opacity="0.95" />
-      <path d="M43 26h12l-8 10 8 10H43l-8-10 8-10Z" fill="#cbd5e1" opacity="0.9" />
-      <defs>
-        <linearGradient id="logoGradient" x1="10" y1="10" x2="70" y2="70" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#8b5cf6" />
-          <stop offset="100%" stopColor="#06b6d4" />
-        </linearGradient>
-      </defs>
-    </svg>
+    <img src="/logo.jpg" alt="Logo" className="w-8 h-8 rounded-lg object-cover" />
   );
 }
 
@@ -121,7 +111,6 @@ export function Navbar({ onOpenResume }) {
           <div className="flex flex-col">
             <span className="font-extrabold text-lg text-white tracking-wide group-hover:text-cyan-400 transition-colors flex items-center gap-1.5 whitespace-nowrap">
               Kishorekumar A
-              <Sparkles className="w-3.5 h-3.5 text-purple-400 animate-pulse" />
             </span>
             <span className="text-[10px] uppercase tracking-widest text-slate-400 font-medium whitespace-nowrap">
               MERN Full Stack Developer

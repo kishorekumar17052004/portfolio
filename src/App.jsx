@@ -74,13 +74,13 @@ export function App() {
         <SkillsSection />
 
         <Suspense fallback={<SectionFallback />}>
-          <LazyProjectsSection />
-          <LazyExperienceSection />
-          <LazyEducationSection />
-          <LazyCertificationsSection />
-          <LazyGitHubSection />
-          <LazyServicesSection />
-          <LazyContactSection />
+          <LazyProjectsSection id="projects" />
+          <LazyExperienceSection id="experience" />
+          <LazyEducationSection id="education" />
+          <LazyCertificationsSection id="certificates" />
+          <LazyGitHubSection id="github" />
+          <LazyServicesSection id="services" />
+          <LazyContactSection id="contact" />
         </Suspense>
       </main>
 
