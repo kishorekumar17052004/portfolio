@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, Sparkles, CheckCircle2, ShieldAlert, Workflow, Users } from 'lucide-react';
+import { ExternalLink, Sparkles, CheckCircle2, ShieldAlert, Workflow, Users, Activity } from 'lucide-react';
 import { FEATURED_PROJECTS } from '../../data/portfolioData.js';
 import { TiltCard } from '../ui/TiltCard.jsx';
 import { GithubIcon } from '../common/SocialIcons.jsx';
@@ -13,6 +13,8 @@ export function ProjectsSection() {
         return <Workflow className="w-6 h-6 text-blue-400" />;
       case 'cyber-attack-detection':
         return <ShieldAlert className="w-6 h-6 text-cyan-400" />;
+      case 'mediqueue':
+        return <Activity className="w-6 h-6 text-pink-400" />;
       default:
         return <Sparkles className="w-6 h-6 text-purple-400" />;
     }

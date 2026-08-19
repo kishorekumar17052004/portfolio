@@ -16,7 +16,7 @@ export const PERSONAL_INFO = {
   location: "Tamil Nadu, India",
   github: "https://github.com/kishorekumar17052004",
   linkedin: "https://www.linkedin.com/in/kishorekumar-a-b547b43b3/",
-  resumePdf: "/resume/Kishorekumar_A_Resume_ATS_Frontend.pdf",
+  resumePdf: "/resume/Kishorekumar_A_Resume_Updated.pdf",
 };
 
 export const FEATURED_PROJECTS = [
@@ -71,6 +71,23 @@ export const FEATURED_PROJECTS = [
     ],
     featured: true,
     category: "AI & Security"
+  },
+  {
+    id: "mediqueue",
+    title: "Queue-Less – Hospital Token Management System",
+    description: "A full-stack hospital token management system to streamline department-wise patient queues and reduce manual queue handling with role-based authorization for Admin, Staff/Doctor, and Patient workflows.",
+    liveDemo: "https://medi-queue-4a2m.vercel.app/",
+    githubUrl: "https://github.com/kishorekumar17052004/Queue-Less",
+    techStack: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "REST API"],
+    features: [
+      "Department-wise Patient Queues",
+      "Role-Based Access Control",
+      "JWT Authentication",
+      "RESTful API Integration",
+      "Real-time Token Generation"
+    ],
+    featured: true,
+    category: "Full Stack"
   }
 ];
 
