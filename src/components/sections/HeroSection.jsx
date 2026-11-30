@@ -1,177 +1,152 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
-import { Download, ArrowRight, Mail, Sparkles, Code2, Cpu } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Box, Eye, Mail, Sparkles, Zap } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData.js';
 import { TypingText } from '../ui/TypingText.jsx';
-import { services } from '../../data/portfolioData.js';
+import { TiltCard } from '../ui/TiltCard.jsx';
+import { MagneticButton } from '../common/MagneticButton.jsx';
 
-const LazyLogo3D = lazy(() => import('../3d/Logo3D.jsx').then((module) => ({ default: module.Logo3D })));
-const LazyBackgroundParticles = lazy(() => import('../3d/BackgroundParticles.jsx').then((module) => ({ default: module.BackgroundParticles })));
+export function HeroSection({
+  onOpenResume,
+  wireframeMode = false,
+  onToggleWireframe,
+  speedBoost = false,
+  onToggleSpeedBoost,
+}) {
+  const reduceMotion = useReducedMotion();
 
-export function HeroSection({ onOpenResume }) {
-  const [showVisuals, setShowVisuals] = useState(false);
-
-  useEffect(() => {
-    const start = window.requestIdleCallback ? window.requestIdleCallback(() => setShowVisuals(true)) : window.setTimeout(() => setShowVisuals(true), 120);
-    return () => {
-      if (window.cancelIdleCallback) {
-        window.cancelIdleCallback(start);
-      } else {
-        clearTimeout(start);
-      }
-    };
-  }, []);
   return (
-    <section id="hero" className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden">
-      {showVisuals ? (
-        <Suspense fallback={null}>
-          <LazyBackgroundParticles />
-        </Suspense>
-      ) : null}
-
-      {/* Ambient glow blobs */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600/12 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[350px] h-[350px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-20 left-10 w-[300px] h-[300px] bg-blue-600/8 rounded-full blur-[120px] pointer-events-none" />
-
-      {/* 3D Logo background (centered, subtle) */}
-      <div
-        className="absolute inset-0 z-[1] pointer-events-none flex items-center justify-end pr-8 lg:pr-16"
-        aria-hidden
-      >
-        <div className="relative w-[min(80vw,480px)] h-[min(80vw,480px)] sm:w-[520px] sm:h-[520px] opacity-30">
-          <div className="absolute inset-0 rounded-full border-2 border-dashed border-purple-500/40 animate-[spin_20s_linear_infinite]" />
-          <div className="absolute inset-4 rounded-full border border-cyan-400/35 animate-[spin_15s_linear_infinite_reverse]" />
-          {showVisuals ? (
-            <Suspense fallback={null}>
-              <LazyLogo3D className="w-full h-full" />
-            </Suspense>
-          ) : null}
-        </div>
-      </div>
-
-      {/* Left gradient overlay to separate text from avatar */}
-      <div
-        className="absolute inset-0 z-[2] pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse 70% 80% at 20% 50%, #050816 0%, rgba(5,8,22,0.75) 50%, transparent 80%)',
-        }}
-        aria-hidden
-      />
-
-      {/* Content */}
+    <section
+      id="hero"
+      className="relative min-h-[100dvh] pt-20 lg:pt-24 pb-12 flex items-center overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center min-h-[calc(100vh-12rem)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Column: Focused Editorial Intro (Max 4 text elements) */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left"
+          >
+            {/* 1. Eyebrow: Availability Signal */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-slate-300 mb-5 backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>Available for Full-time Roles &amp; Projects</span>
+            </div>
 
-          {/* ── LEFT COLUMN — Text Content ── */}
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-
-
-            {/* Heading */}
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-4 leading-none">
-              Hi, I'm <br />
-              <span className="gradient-text-purple-blue drop-shadow-lg">
-                {PERSONAL_INFO.name}
-              </span>
+            {/* 2. Headline + Kinetic Role */}
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-3">
+              Hi, I&apos;m{' '}
+              <span className="gradient-text-accent">{PERSONAL_INFO.name}</span>
             </h1>
 
-            {/* Typing animation */}
-            <div className="text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-300 mb-6 h-12 flex items-center justify-center lg:justify-start gap-2">
+            <div className="text-lg sm:text-2xl text-slate-300 mb-5 min-h-[2rem] flex items-center justify-center lg:justify-start">
               <TypingText titles={PERSONAL_INFO.typingTitles} />
             </div>
 
-            {/* Tagline */}
-            <p className="text-base sm:text-lg text-slate-300 max-w-xl mb-8 leading-relaxed font-light">
-              {PERSONAL_INFO.tagline} Empowering businesses with ultra-responsive user interfaces, robust architecture, modern 3D graphics, AI telemetry dashboards, and security-first frontend design.
+            {/* 3. Concise Subtext (<= 20 words) */}
+            <p className="text-base sm:text-lg text-slate-300 max-w-xl mb-8 leading-relaxed">
+              Building fast, scalable web applications with React, interactive 3D graphics, and the MERN Stack.
             </p>
 
-            {/* Service pills */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mb-10 w-full">
-              {services.map(({ icon: Icon, title, desc }) => (
-                <div
-                  key={title}
-                  className="group rounded-2xl border border-white/10
-                   bg-white/5 backdrop-blur-xl
-                   p-5 hover:border-cyan-400/40
-                   hover:shadow-[0_0_30px_rgba(34,211,238,0.15)]"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-gradient-to-br from-purple-500/20 to-cyan-500/20">
-                      <Icon className="w-5 h-5 text-cyan-300" />
-                    </div>
-                    <h3 className="font-semibold text-white">{title}</h3>
-                  </div>
-                  <p className="text-sm text-slate-400">{desc}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 justify-center lg:justify-start">
-              <button
+            {/* 4. Primary & Secondary CTAs */}
+            <div className="flex flex-wrap items-center gap-3.5 justify-center lg:justify-start">
+              <MagneticButton
                 onClick={onOpenResume}
-                className="flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-purple-600/30 transition-all hover:scale-105 hover:shadow-purple-500/40"
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white font-semibold text-sm transition-all shadow-lg shadow-indigo-600/25 cursor-pointer whitespace-nowrap"
               >
-                <Download className="w-4 h-4" />
-                View Resume
-              </button>
+                <Eye className="w-4 h-4" />
+                <span>Preview Resume</span>
+              </MagneticButton>
+
               <a
                 href="#contact"
-                className="flex items-center gap-2.5 px-6 py-3 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 hover:border-cyan-400/40 text-white font-bold text-sm backdrop-blur-sm transition-all hover:scale-105"
+                className="flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/[0.1] hover:border-white/25 active:scale-[0.98] text-slate-100 hover:text-white font-semibold text-sm transition-all backdrop-blur-md whitespace-nowrap"
               >
-                <Mail className="w-4 h-4 text-cyan-400" />
-                Contact Me
-                <ArrowRight className="w-4 h-4 text-cyan-400" />
+                <Mail className="w-4 h-4 text-sky-400" />
+                <span>Contact Me</span>
+                <ArrowRight className="w-4 h-4 text-slate-400" />
               </a>
             </div>
-          </div>
+          </motion.div>
 
-          {/* ── RIGHT COLUMN — Avatar Image ── */}
-          <div className="hidden lg:flex items-center justify-center relative">
-            {/* Outer glow ring */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-[420px] h-[420px] rounded-full bg-purple-600/15 blur-[80px]" />
-            </div>
-
-            {/* Rotating decorative rings */}
-            <div className="absolute w-[440px] h-[440px] rounded-full border border-dashed border-purple-500/30 animate-[spin_25s_linear_infinite]" />
-            <div className="absolute w-[380px] h-[380px] rounded-full border border-cyan-400/20 animate-[spin_18s_linear_infinite_reverse]" />
-
-            {/* Floating tech badges */}
-            <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-purple-900/80 border border-purple-400/40 text-purple-200 text-xs font-bold backdrop-blur-md shadow-lg">
-              ⚛️ React.js
-            </div>
-            <div className="absolute top-8 right-0 px-3 py-1.5 rounded-full bg-cyan-900/80 border border-cyan-400/40 text-cyan-200 text-xs font-bold backdrop-blur-md shadow-lg">
-              🌐 MERN Stack
-            </div>
-            <div className="absolute bottom-16 left-0 px-3 py-1.5 rounded-full bg-blue-900/80 border border-blue-400/40 text-blue-200 text-xs font-bold backdrop-blur-md shadow-lg">
-              🔥 Firebase
-            </div>
-            <div className="absolute bottom-8 right-4 px-3 py-1.5 rounded-full bg-emerald-900/80 border border-emerald-400/40 text-emerald-200 text-xs font-bold backdrop-blur-md shadow-lg">
-              🤖 AI/ML
-            </div>
-
-            {/* Avatar card */}
-            <div className="relative w-[340px] h-[400px] rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-purple-900/40 backdrop-blur-sm">
-              {/* Gradient overlay on image */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050816] via-transparent to-transparent z-10 pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#050816]/40 via-transparent to-transparent z-10 pointer-events-none" />
-
-              <img
-                src="/hero-avatar.png"
-                alt="Kishorekumar A - Frontend Developer"
-                className="w-full h-full object-cover object-top"
-              />
-
-              {/* Bottom info chip */}
-              <div className="absolute bottom-4 left-4 right-4 z-20 px-4 py-3 rounded-2xl bg-[#050816]/80 backdrop-blur-xl border border-white/10 flex items-center gap-3">
-                <div>
-                  <p className="text-white font-bold text-sm">Kishorekumar A</p>
-                  <p className="text-slate-400 text-xs">MERN Stack Developer • Open to Work</p>
+          {/* Right Column: Interactive 3D Spatial Portrait Stage */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex flex-col items-center lg:items-end"
+          >
+            <div className="w-full max-w-[340px] sm:max-w-[365px] perspective-1200">
+              <TiltCard
+                intensity={10}
+                className="glass-card rounded-2xl p-3 border border-white/12 shadow-2xl"
+              >
+                <div className="relative rounded-xl overflow-hidden bg-[#080C17] aspect-[4/4.6]">
+                  <img
+                    src="/hero-avatar.png"
+                    alt="Kishorekumar A portrait"
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#070A12] via-[#070A12]/15 to-transparent pointer-events-none"
+                  />
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-2">
+                    <div>
+                      <p className="font-display font-bold text-base text-white leading-tight">
+                        {PERSONAL_INFO.name}
+                      </p>
+                      <p className="text-xs font-mono text-sky-300 mt-0.5">
+                        React / Node.js / Three.js
+                      </p>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono backdrop-blur-md whitespace-nowrap">
+                      Open to Work
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
 
+                {/* Interactive 3D Stage Controls */}
+                <div className="mt-3 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 px-1">
+                  <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                    <span>3D Stage</span>
+                  </span>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={onToggleWireframe}
+                      aria-pressed={wireframeMode}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors cursor-pointer ${
+                        wireframeMode
+                          ? 'bg-indigo-600/30 border-indigo-400/50 text-indigo-200'
+                          : 'bg-white/[0.04] border-white/10 text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      <Box className="w-3 h-3" />
+                      <span>Mesh</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={onToggleSpeedBoost}
+                      aria-pressed={speedBoost}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors cursor-pointer ${
+                        speedBoost
+                          ? 'bg-sky-500/25 border-sky-400/50 text-sky-200'
+                          : 'bg-white/[0.04] border-white/10 text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      <Zap className="w-3 h-3" />
+                      <span>Orbit</span>
+                    </button>
+                  </div>
+                </div>
+              </TiltCard>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

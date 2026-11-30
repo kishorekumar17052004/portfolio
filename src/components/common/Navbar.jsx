@@ -1,17 +1,12 @@
-import { useState, useEffect } from 'react';
-import {
-  FileText,
-  Download,
-  Menu,
-  X,
-  Sparkles
-} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import { FileText, Download, Menu, X } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData.js';
 import { GithubIcon, LinkedinIcon } from './SocialIcons.jsx';
 
 function LogoMark() {
   return (
-    <img src="/logo.jpg" alt="Logo" className="w-8 h-8 rounded-lg object-cover" />
+    <img src="/logo.jpg" alt="Kishorekumar A Logo" className="w-7 h-7 rounded-lg object-cover" />
   );
 }
 
@@ -30,12 +25,41 @@ export function Navbar({ onOpenResume }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const { scrollY } = useScroll();
 
-  const handleNavLinkClick = (event, href) => {
-    if (!href.startsWith('#')) {
-      return;
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const isScrolled = latest > 24;
+    setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev));
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      return undefined;
     }
 
+    const sectionIds = ['hero', ...NAV_LINKS.map((link) => link.href.substring(1))];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0 && visible[0].target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.35] }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const handleNavLinkClick = (event, href) => {
+    if (!href.startsWith('#')) return;
     event.preventDefault();
     setMobileMenuOpen(false);
 
@@ -48,78 +72,44 @@ export function Navbar({ onOpenResume }) {
     }
 
     window.setTimeout(() => {
-      targetElement.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
+      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
       window.history.replaceState({}, '', href);
-    }, 120);
+    }, 60);
   };
-
-  useEffect(() => {
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 40);
-
-          const sections = NAV_LINKS.map((link) => link.href.substring(1));
-          const scrollPosition = window.scrollY + 220;
-
-          for (const section of sections) {
-            const el = document.getElementById(section);
-            if (el) {
-              const top = el.offsetTop;
-              const height = el.offsetHeight;
-              if (scrollPosition >= top && scrollPosition < top + height) {
-                setActiveSection(section);
-                break;
-              }
-            }
-          }
-
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#050816]/85 backdrop-blur-xl border-b border-white/10 py-3 shadow-2xl shadow-purple-950/20'
-          : 'bg-transparent py-5'
+          ? 'bg-[#070A12]/88 backdrop-blur-xl border-b border-white/[0.08] py-2.5 shadow-lg shadow-black/40'
+          : 'bg-transparent py-3.5'
       }`}
     >
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between min-[1500px]:grid min-[1500px]:grid-cols-[minmax(250px,1fr)_auto_minmax(350px,1fr)] min-[1500px]:gap-10">
-        {/* Brand Logo with 3D Canvas */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        {/* Brand Identity */}
         <a
           href="#hero"
           onClick={(event) => handleNavLinkClick(event, '#hero')}
-          className="flex items-center gap-3 group min-[1500px]:justify-self-start"
+          className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl p-1 shrink-0"
         >
-          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-purple-900/30 border border-purple-500/30 group-hover:border-cyan-400/50 transition-colors shadow-lg shadow-purple-500/20">
+          <div className="w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.04] border border-white/10 group-hover:border-indigo-500/50 transition-colors">
             <LogoMark />
           </div>
-          <div className="flex flex-col">
-            <span className="font-extrabold text-lg text-white tracking-wide group-hover:text-cyan-400 transition-colors flex items-center gap-1.5 whitespace-nowrap">
-              Kishorekumar A
+          <div className="flex flex-col leading-tight">
+            <span className="font-display font-bold text-sm tracking-tight text-white group-hover:text-indigo-300 transition-colors whitespace-nowrap">
+              {PERSONAL_INFO.name}
             </span>
-            <span className="text-[10px] uppercase tracking-widest text-slate-400 font-medium whitespace-nowrap">
-              MERN Full Stack Developer
+            <span className="text-[10px] font-mono tracking-wider text-slate-400 uppercase whitespace-nowrap">
+              Frontend / MERN
             </span>
           </div>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden min-[1500px]:flex items-center gap-1 bg-slate-900/50 p-1.5 rounded-full border border-white/5 backdrop-blur-md min-[1500px]:justify-self-center">
+        {/* Desktop Single-Line Navigation */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-0.5 bg-[#0D1322]/85 px-1.5 py-1 rounded-full border border-white/[0.08] backdrop-blur-md"
+        >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             return (
@@ -127,14 +117,18 @@ export function Navbar({ onOpenResume }) {
                 key={link.name}
                 href={link.href}
                 onClick={(event) => handleNavLinkClick(event, link.href)}
-                className={`relative px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300 ${
+                className={`relative px-2.5 xl:px-3 py-1.5 text-xs font-medium rounded-full transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'text-white'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                    ? 'text-white font-semibold'
+                    : 'text-slate-400 hover:text-slate-100'
                 }`}
               >
                 {isActive && (
-                  <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full shadow-md shadow-purple-500/30 -z-10" />
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-indigo-600/30 border border-indigo-400/40 -z-10"
+                  />
                 )}
                 {link.name}
               </a>
@@ -143,15 +137,15 @@ export function Navbar({ onOpenResume }) {
         </nav>
 
         {/* Right CTA Actions & Social Icons */}
-        <div className="hidden min-[1500px]:flex items-center gap-3 min-[1500px]:justify-self-end">
-          {/* Social Quick Links */}
-          <div className="flex items-center gap-2 border-r border-white/10 pr-3">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 border-r border-white/10 pr-2">
             <a
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noreferrer"
-              className="p-2 text-slate-400 hover:text-white hover:bg-purple-500/10 rounded-lg transition-colors"
+              className="p-1.5 text-slate-400 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors"
               title="GitHub Profile"
+              aria-label="GitHub Profile"
             >
               <GithubIcon className="w-4 h-4" />
             </a>
@@ -159,27 +153,27 @@ export function Navbar({ onOpenResume }) {
               href={PERSONAL_INFO.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="p-2 text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 rounded-lg transition-colors"
+              className="p-1.5 text-slate-400 hover:text-sky-400 hover:bg-white/[0.06] rounded-lg transition-colors"
               title="LinkedIn Profile"
+              aria-label="LinkedIn Profile"
             >
               <LinkedinIcon className="w-4 h-4" />
             </a>
           </div>
 
-          {/* View Resume Button */}
           <button
+            type="button"
             onClick={onOpenResume}
-            className="flex items-center gap-1.5 px-3.5 py-px text-xs font-semibold text-purple-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/30 rounded-lg transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 hover:border-white/20 rounded-xl transition-all cursor-pointer whitespace-nowrap active:scale-[0.98]"
           >
-            <FileText className="w-3.5 h-3.5 text-purple-400" />
-            <span>View Resume</span>
+            <FileText className="w-3.5 h-3.5 text-indigo-400" />
+            <span>Resume</span>
           </button>
 
-          {/* Download Resume Button */}
           <a
             href={PERSONAL_INFO.resumePdf}
             download="Kishorekumar_A_Resume.pdf"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 rounded-lg transition-all shadow-lg shadow-purple-600/30"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] rounded-xl transition-all shadow-sm whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download</span>
@@ -188,49 +182,73 @@ export function Navbar({ onOpenResume }) {
 
         {/* Mobile Hamburger Toggle */}
         <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="ml-auto min-[1500px]:hidden p-2 text-slate-300 hover:text-white bg-slate-800/80 rounded-lg"
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-expanded={mobileMenuOpen}
+          aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+          className="lg:hidden p-2 text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 rounded-xl cursor-pointer"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="min-[1500px]:hidden bg-[#0a0f24] border-b border-white/10 px-6 py-6">
-            <div className="flex flex-col gap-3">
-              {NAV_LINKS.map((link) => (
+        <div className="lg:hidden bg-[#0A0F1D]/96 backdrop-blur-xl border-b border-white/10 px-5 py-4">
+          <div className="flex flex-col gap-1">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href.substring(1);
+              return (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(event) => handleNavLinkClick(event, link.href)}
-                  className="text-sm font-semibold text-slate-300 hover:text-cyan-400 transition-colors py-1"
+                  className={`text-sm font-medium py-2.5 px-3 rounded-xl transition-colors ${
+                    isActive
+                      ? 'bg-indigo-600/20 text-indigo-200 border border-indigo-500/30 font-semibold'
+                      : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                  }`}
                 >
                   {link.name}
                 </a>
-              ))}
-              <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenResume();
-                  }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-medium text-purple-300 bg-purple-950/50 border border-purple-500/40 rounded-xl"
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>View Resume</span>
-                </button>
+              );
+            })}
 
-                <a
-                  href={PERSONAL_INFO.resumePdf}
-                  download="Kishorekumar_A_Resume.pdf"
-                  className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-purple-600 to-cyan-600 rounded-xl shadow-lg shadow-purple-600/30"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Resume</span>
-                </a>
-              </div>
+            <div className="pt-3 mt-2 border-t border-white/10 grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenResume();
+                }}
+                className="w-full flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium text-slate-200 bg-white/[0.06] border border-white/10 rounded-xl cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5 text-indigo-400" />
+                <span>View Resume</span>
+              </button>
+
+              <a
+                href={PERSONAL_INFO.resumePdf}
+                download="Kishorekumar_A_Resume.pdf"
+                className="w-full flex items-center justify-center gap-1.5 py-2.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl text-center"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download</span>
+              </a>
             </div>
+
+            <div className="pt-3 flex items-center justify-center gap-5 text-xs text-slate-400">
+              <a href={PERSONAL_INFO.github} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-white">
+                <GithubIcon className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+              </a>
+              <span className="text-white/20">/</span>
+              <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-white">
+                <LinkedinIcon className="w-3.5 h-3.5 text-sky-400" />
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
         </div>
       )}
     </header>

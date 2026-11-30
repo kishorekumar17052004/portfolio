@@ -14,6 +14,7 @@ export default defineConfig({
         return dependencies.filter((dependency) => !dependency.startsWith('assets/three-'));
       },
     },
+    chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         manualChunks(id) {

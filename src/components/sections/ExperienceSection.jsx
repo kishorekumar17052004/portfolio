@@ -1,78 +1,79 @@
-import { motion } from 'framer-motion';
-import { Briefcase, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Calendar, CheckCircle2, MapPin } from 'lucide-react';
 import { EXPERIENCES } from '../../data/portfolioData.js';
 import { TiltCard } from '../ui/TiltCard.jsx';
 
+function sanitizeText(value) {
+  return String(value || '').replace(/[—–]/g, '-');
+}
+
 export function ExperienceSection() {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section className="py-24 relative overflow-hidden bg-slate-950/30">
+    <section id="experience" className="py-20 relative overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/50 border border-blue-500/30 text-blue-300 text-xs font-semibold mb-3">
-            <Briefcase className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Professional Career Journey</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
-            Work <span className="gradient-text-purple-blue">Experience</span>
+        {/* Clean Left-Aligned Heading */}
+        <div className="mb-12">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+            Work <span className="gradient-text-accent">Experience</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full mt-4" />
+          <p className="text-slate-400 text-sm sm:text-base mt-2.5 max-w-xl">
+            Hands-on engineering delivery across cloud-native web apps, AI integration, and agile team workflows.
+          </p>
         </div>
 
-        {/* Vertical Animated Timeline */}
-        <div className="relative border-l-2 border-purple-500/30 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-12">
+        {/* Timeline Rail */}
+        <div className="relative border-l border-indigo-500/30 ml-3 sm:ml-5 pl-6 sm:pl-9 space-y-10">
           {EXPERIENCES.map((exp, idx) => (
             <motion.div
               key={exp.id}
-              initial={{ opacity: 0, x: -30 }}
+              initial={reduceMotion ? false : { opacity: 0, x: -16 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
               className="relative"
             >
-              {/* Glowing Timeline Marker Node */}
-              <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-purple-600 border-4 border-[#050816] shadow-lg shadow-purple-600/50 flex items-center justify-center">
-                <div className="w-2 h-2 rounded-full bg-cyan-300 animate-ping" />
-              </div>
+              {/* Timeline Node */}
+              <div
+                aria-hidden="true"
+                className="absolute -left-[31px] sm:-left-[43px] top-2 w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-[#070A12]"
+              />
 
-              {/* Timeline Card */}
-              <TiltCard className="glass-card glass-card-hover rounded-2xl p-6 sm:p-8 border border-white/10">
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+              <TiltCard className="glass-card glass-card-hover rounded-2xl p-6 sm:p-8 border border-white/[0.08]">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
                   <div>
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-900/40 text-purple-300 border border-purple-500/30 uppercase tracking-wider mb-2 inline-block">
+                    <span className="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-indigo-500/12 text-indigo-300 border border-indigo-400/25 mb-2.5">
                       {exp.badge}
                     </span>
-                    <h3 className="text-2xl font-bold text-white">{exp.role}</h3>
-                    <h4 className="text-base font-semibold text-cyan-400 mt-1">{exp.company}</h4>
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white">{exp.role}</h3>
+                    <p className="text-sm font-semibold text-sky-300 mt-0.5">{exp.company}</p>
                   </div>
 
-                  <div className="flex flex-col items-start sm:items-end text-xs text-slate-400 gap-1.5">
-                    <span className="flex items-center gap-1.5 bg-slate-900/80 px-3 py-1.5 rounded-lg border border-white/5">
-                      <Calendar className="w-3.5 h-3.5 text-purple-400" />
-                      {exp.period}
+                  <div className="flex flex-col items-start sm:items-end text-xs text-slate-300 gap-1.5 font-mono shrink-0">
+                    <span className="inline-flex items-center gap-1.5 bg-[#070B14] px-3 py-1.5 rounded-lg border border-white/[0.08]">
+                      <Calendar className="w-3.5 h-3.5 text-indigo-400" />
+                      {sanitizeText(exp.period)}
                     </span>
-                    <span className="flex items-center gap-1.5 text-slate-400">
-                      <MapPin className="w-3.5 h-3.5 text-blue-400" />
+                    <span className="inline-flex items-center gap-1.5 text-slate-400 px-1">
+                      <MapPin className="w-3.5 h-3.5 text-slate-400" />
                       {exp.location}
                     </span>
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-white/10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-5 border-t border-white/[0.07]">
                   {exp.highlights.map((highlight, i) => (
-                    <div key={i} className="flex items-start gap-3 text-sm text-slate-300 font-light">
-                      <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-                      <span>{highlight}</span>
+                    <div key={i} className="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-1 shrink-0" />
+                      <span>{sanitizeText(highlight)}</span>
                     </div>
                   ))}
                 </div>
               </TiltCard>
-
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );

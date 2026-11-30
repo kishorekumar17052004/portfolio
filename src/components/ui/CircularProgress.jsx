@@ -36,9 +36,9 @@ export function CircularProgress({ level, name, size = 110, strokeWidth = 8 }) {
           {/* Gradient Definition */}
           <defs>
             <linearGradient id="gradient-progress" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#7C3AED" />
-              <stop offset="50%" stopColor="#3B82F6" />
-              <stop offset="100%" stopColor="#06B6D4" />
+              <stop offset="0%" stopColor="#6366F1" />
+              <stop offset="50%" stopColor="#38BDF8" />
+              <stop offset="100%" stopColor="#22D3EE" />
             </linearGradient>
           </defs>
         </svg>

@@ -1,129 +1,197 @@
-import { motion } from 'framer-motion';
-import { ExternalLink, Sparkles, CheckCircle2, ShieldAlert, Workflow, Users, Activity } from 'lucide-react';
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  Activity,
+  CheckCircle2,
+  ExternalLink,
+  FolderGit2,
+  ShieldAlert,
+  Sparkles,
+  Users,
+  Workflow,
+} from 'lucide-react';
 import { FEATURED_PROJECTS } from '../../data/portfolioData.js';
 import { TiltCard } from '../ui/TiltCard.jsx';
 import { GithubIcon } from '../common/SocialIcons.jsx';
 
+function sanitizeText(value) {
+  return String(value || '').replace(/[—–]/g, '-');
+}
+
+function getProjectIcon(id) {
+  switch (id) {
+    case 'skillswap':
+      return <Users className="w-5 h-5 text-indigo-300" />;
+    case 'devflow':
+      return <Workflow className="w-5 h-5 text-sky-300" />;
+    case 'cyber-attack-detection':
+      return <ShieldAlert className="w-5 h-5 text-cyan-300" />;
+    case 'mediqueue':
+      return <Activity className="w-5 h-5 text-emerald-300" />;
+    default:
+      return <FolderGit2 className="w-5 h-5 text-indigo-300" />;
+  }
+}
+
 export function ProjectsSection() {
-  const getProjectIcon = (id) => {
-    switch (id) {
-      case 'skillswap':
-        return <Users className="w-6 h-6 text-purple-400" />;
-      case 'devflow':
-        return <Workflow className="w-6 h-6 text-blue-400" />;
-      case 'cyber-attack-detection':
-        return <ShieldAlert className="w-6 h-6 text-cyan-400" />;
-      case 'mediqueue':
-        return <Activity className="w-6 h-6 text-pink-400" />;
-      default:
-        return <Sparkles className="w-6 h-6 text-purple-400" />;
-    }
-  };
+  const [filter, setFilter] = useState('All');
+  const reduceMotion = useReducedMotion();
+
+  const categories = ['All', 'Full Stack', 'Frontend', 'AI & Security'];
+
+  const filteredProjects = FEATURED_PROJECTS.filter((proj) => {
+    if (filter === 'All') return true;
+    return proj.category === filter;
+  });
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section id="projects" className="py-24 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/50 border border-purple-500/30 text-purple-300 text-xs font-semibold mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Featured Portfolio Work</span>
+        {/* Section Header (Eyebrow 2 of 3) */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-indigo-300 text-xs font-mono mb-3">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Featured Case Studies</span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+              Selected <span className="gradient-text-accent">Projects</span>
+            </h2>
+            <p className="text-slate-400 max-w-xl text-sm sm:text-base mt-2.5">
+              Production web applications built with modular React architecture, cloud databases, and machine learning telemetry.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
-            Handcrafted <span className="gradient-text-purple-blue">Projects</span>
-          </h2>
-          <p className="text-slate-400 max-w-xl text-sm sm:text-base mt-3">
-            Production-ready web applications built with scalable React architecture, custom hooks, real-time cloud databases, and machine learning telemetry.
-          </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-full mt-4" />
+
+          {/* Filter Pills */}
+          <div className="flex flex-wrap items-center gap-2">
+            {categories.map((cat) => {
+              const active = filter === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setFilter(cat)}
+                  className={`relative px-4 py-1.5 text-xs font-medium rounded-xl transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'text-white font-semibold'
+                      : 'bg-[#0D1322]/85 hover:bg-[#141C33] text-slate-300 border border-white/[0.08]'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="projects-filter-pill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-indigo-600 -z-10"
+                    />
+                  )}
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {FEATURED_PROJECTS.map((project, idx) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-            >
-              <TiltCard className="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 border border-white/10 flex flex-col h-full justify-between relative group">
-                
-                {/* Header info */}
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="p-3 rounded-xl bg-purple-950/60 border border-purple-500/30 text-purple-300 shadow-md">
-                      {getProjectIcon(project.id)}
-                    </div>
-                    <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-purple-900/40 border border-purple-500/30 text-purple-300 uppercase tracking-wider">
-                      {project.category}
-                    </span>
-                  </div>
+        {/* Asymmetric Case Studies Grid: First project spans full width when showing >= 3 projects */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+          {filteredProjects.map((project, idx) => {
+            const isSpotlight = idx === 0 && filteredProjects.length >= 3;
 
-                  <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-slate-300 text-sm leading-relaxed mb-6 font-light">
-                    {project.description}
-                  </p>
-
-                  {/* Features list */}
-                  <div className="mb-6 space-y-2">
-                    <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
-                      Key Highlights:
-                    </div>
-                    {project.features.slice(0, 4).map((feat, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs text-slate-300">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                        <span>{feat}</span>
+            return (
+              <motion.div
+                key={project.id}
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className={isSpotlight ? 'lg:col-span-2' : ''}
+              >
+                <TiltCard className="glass-card glass-card-hover rounded-2xl p-6 sm:p-8 border border-white/[0.08] h-full group">
+                  <div
+                    className={
+                      isSpotlight
+                        ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-center'
+                        : 'flex flex-col h-full justify-between'
+                    }
+                  >
+                    {/* Main Info */}
+                    <div className={isSpotlight ? 'lg:col-span-7' : ''}>
+                      <div className="flex items-center justify-between mb-5">
+                        <div className="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center">
+                          {getProjectIcon(project.id)}
+                        </div>
+                        <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/[0.09] text-slate-300">
+                          {project.category}
+                        </span>
                       </div>
-                    ))}
+
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-indigo-300 transition-colors">
+                        {sanitizeText(project.title)}
+                      </h3>
+
+                      <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                        {sanitizeText(project.description)}
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5 mb-6">
+                        {project.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-1 text-[11px] font-mono rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/[0.08]">
+                        <a
+                          href={project.liveDemo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center justify-center gap-2 py-2.5 px-5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] rounded-xl transition-all whitespace-nowrap"
+                        >
+                          <span>Live Demo</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center justify-center gap-2 py-2.5 px-5 text-xs font-semibold text-slate-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 rounded-xl transition-colors whitespace-nowrap"
+                        >
+                          <GithubIcon className="w-3.5 h-3.5 text-slate-300" />
+                          <span>Source Code</span>
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Capabilities Panel */}
+                    <div
+                      className={
+                        isSpotlight
+                          ? 'lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-[#070B14]/80 border border-white/[0.08]'
+                          : 'mt-6 p-4 rounded-xl bg-[#070B14]/70 border border-white/[0.06]'
+                      }
+                    >
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-sky-300 mb-3">
+                        Key Capabilities
+                      </div>
+                      <div className={`grid grid-cols-1 ${isSpotlight ? 'gap-3' : 'sm:grid-cols-2 gap-2.5'}`}>
+                        {project.features.slice(0, isSpotlight ? 6 : 4).map((feat, i) => (
+                          <div key={i} className="flex items-start gap-2 text-xs text-slate-300">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                            <span>{sanitizeText(feat)}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-
-                  {/* Tech stack tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-8">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-900/90 border border-white/10 text-slate-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Footer Action Buttons */}
-                <div className="grid grid-cols-2 gap-3 pt-4 border-t border-white/10">
-                  <a
-                    href={project.liveDemo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-bold text-white bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 rounded-xl transition-all shadow-md shadow-purple-600/20"
-                  >
-                    <span>Live Demo</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700 rounded-xl transition-colors"
-                  >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
-                  </a>
-                </div>
-
-              </TiltCard>
-            </motion.div>
-          ))}
+                </TiltCard>
+              </motion.div>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

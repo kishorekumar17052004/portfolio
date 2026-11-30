@@ -1,148 +1,76 @@
 import { useState } from 'react';
-import { Cpu, Layers, Database, Wrench, ChevronRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Cpu, Layers, Database, Wrench } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../../data/portfolioData.js';
 
-// Color palettes per category
 const CATEGORY_CONFIG = {
   'Frontend Development': {
     icon: Layers,
-    gradient: 'from-purple-500 to-violet-600',
-    border: 'border-purple-500/30',
-    glow: 'rgba(139,92,246,0.25)',
-    badge: 'bg-purple-900/60 text-purple-200 border-purple-500/30',
-    bar: 'from-purple-500 to-violet-400',
-    accent: 'text-purple-400',
+    badgeColor: 'text-indigo-300 bg-indigo-500/12 border-indigo-400/25',
+    barColor: 'from-indigo-500 to-sky-400',
   },
   'Backend Development': {
     icon: Cpu,
-    gradient: 'from-blue-500 to-indigo-600',
-    border: 'border-blue-500/30',
-    glow: 'rgba(59,130,246,0.25)',
-    badge: 'bg-blue-900/60 text-blue-200 border-blue-500/30',
-    bar: 'from-blue-500 to-indigo-400',
-    accent: 'text-blue-400',
+    badgeColor: 'text-sky-300 bg-sky-500/12 border-sky-400/25',
+    barColor: 'from-sky-500 to-indigo-400',
   },
   'Database & Cloud': {
     icon: Database,
-    gradient: 'from-cyan-500 to-teal-600',
-    border: 'border-cyan-500/30',
-    glow: 'rgba(6,182,212,0.25)',
-    badge: 'bg-cyan-900/60 text-cyan-200 border-cyan-500/30',
-    bar: 'from-cyan-500 to-teal-400',
-    accent: 'text-cyan-400',
+    badgeColor: 'text-cyan-300 bg-cyan-500/12 border-cyan-400/25',
+    barColor: 'from-cyan-400 to-sky-500',
   },
   'Tools & Libraries': {
     icon: Wrench,
-    gradient: 'from-emerald-500 to-green-600',
-    border: 'border-emerald-500/30',
-    glow: 'rgba(16,185,129,0.25)',
-    badge: 'bg-emerald-900/60 text-emerald-200 border-emerald-500/30',
-    bar: 'from-emerald-500 to-green-400',
-    accent: 'text-emerald-400',
+    badgeColor: 'text-emerald-300 bg-emerald-500/12 border-emerald-400/25',
+    barColor: 'from-emerald-400 to-cyan-400',
   },
 };
 
-function getLevelLabel(level) {
-  if (level >= 90) return 'Expert';
-  if (level >= 80) return 'Advanced';
-  if (level >= 70) return 'Proficient';
-  return 'Intermediate';
+function getProficiencyTag(level) {
+  if (level >= 90) return 'Advanced';
+  if (level >= 80) return 'Proficient';
+  return 'Competent';
 }
 
-function SkillBar({ name, level, bar, accent }) {
-  return (
-    <div className="group">
-      <div className="flex items-center justify-between mb-1.5">
-        <span className="text-sm font-semibold text-slate-200 group-hover:text-white transition-colors">{name}</span>
-        <div className="flex items-center gap-2">
-          <span className={`text-xs font-bold ${accent}`}>{getLevelLabel(level)}</span>
-          <span className="text-xs text-slate-500 font-mono">{level}%</span>
-        </div>
-      </div>
-      <div className="h-2 rounded-full bg-slate-800/80 overflow-hidden">
-        <div
-          className={`h-full rounded-full bg-gradient-to-r ${bar}`}
-          style={{
-            width: `${level}%`,
-            boxShadow: `0 0 12px rgba(139,92,246,0.4)`,
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-
-function SkillCard({ catGroup, config }) {
-  const [hovered, setHovered] = useState(false);
+function SkillWorkbench({ catGroup, config, reduceMotion }) {
   const Icon = config.icon;
 
   return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="relative rounded-2xl overflow-hidden transition-all duration-500"
-      style={{
-        background: 'rgba(10, 15, 35, 0.75)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        border: '1px solid rgba(255,255,255,0.07)',
-        boxShadow: hovered
-          ? `0 20px 60px 0 ${config.glow}, 0 0 0 1px ${config.glow}`
-          : '0 8px 32px 0 rgba(0,0,0,0.35)',
-      }}
-    >
-      {/* Top gradient line */}
-      <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${config.gradient}`} />
+    <div className="glass-card glass-card-hover rounded-2xl p-6 sm:p-7 border border-white/[0.08] flex flex-col">
+      <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/[0.07]">
+        <div className="flex items-center gap-3">
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${config.badgeColor}`}>
+            <Icon className="w-4 h-4" />
+          </div>
+          <div>
+            <h3 className="font-display text-base font-bold text-white tracking-tight">{catGroup.category}</h3>
+            <p className="text-xs text-slate-400 font-mono">{catGroup.skills.length} Technologies</p>
+          </div>
+        </div>
+      </div>
 
-      {/* Card inner glow on hover */}
-      <div
-        className="absolute inset-0 pointer-events-none transition-opacity duration-400"
-        style={{
-          opacity: hovered ? 1 : 0,
-          background: `radial-gradient(ellipse 80% 60% at 50% 0%, ${config.glow} 0%, transparent 70%)`,
-        }}
-      />
-
-      <div className="relative z-10 p-6">
-        {/* Card Header */}
-        <div className="flex items-center justify-between mb-5">
-          <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${config.gradient} flex items-center justify-center shadow-lg`}>
-              <Icon className="w-5 h-5 text-white" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+        {catGroup.skills.map((skill, idx) => (
+          <div key={skill.name} className="group/item">
+            <div className="flex items-center justify-between mb-1.5 gap-2">
+              <span className="text-sm font-medium text-slate-200 group-hover/item:text-white transition-colors truncate">
+                {skill.name}
+              </span>
+              <span className="text-[11px] font-mono text-slate-400 shrink-0">
+                {getProficiencyTag(skill.level)} · {skill.level}%
+              </span>
             </div>
-            <div>
-              <h3 className="text-base font-bold text-white">{catGroup.category}</h3>
-              <p className={`text-xs font-medium ${config.accent}`}>{catGroup.skills.length} skills</p>
+            <div className="h-[3px] rounded-full bg-white/[0.07] overflow-hidden">
+              <motion.div
+                initial={reduceMotion ? { width: `${skill.level}%` } : { width: 0 }}
+                whileInView={{ width: `${skill.level}%` }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.65, delay: idx * 0.03, ease: [0.16, 1, 0.3, 1] }}
+                className={`h-full rounded-full bg-gradient-to-r ${config.barColor}`}
+              />
             </div>
           </div>
-          <ChevronRight className={`w-4 h-4 ${config.accent} transition-transform duration-300 ${hovered ? 'translate-x-1' : ''}`} />
-        </div>
-
-        {/* Skill Bars */}
-        <div className="space-y-4">
-          {catGroup.skills.map((skill, i) => (
-            <SkillBar
-              key={skill.name}
-              name={skill.name}
-              level={skill.level}
-              bar={config.bar}
-              accent={config.accent}
-              delay={i * 0.06}
-            />
-          ))}
-        </div>
-
-        {/* Bottom badge row */}
-        <div className="mt-5 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
-          {catGroup.skills.map((skill) => (
-            <span
-              key={skill.name}
-              className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${config.badge} backdrop-blur-sm`}
-            >
-              {skill.name}
-            </span>
-          ))}
-        </div>
+        ))}
       </div>
     </div>
   );
@@ -150,6 +78,7 @@ function SkillCard({ catGroup, config }) {
 
 export function SkillsSection() {
   const [activeCategory, setActiveCategory] = useState('All');
+  const reduceMotion = useReducedMotion();
 
   const categories = ['All', ...SKILL_CATEGORIES.map((c) => c.category)];
 
@@ -158,65 +87,61 @@ export function SkillsSection() {
   );
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-purple-600/6 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[300px] bg-cyan-500/6 rounded-full blur-[100px] pointer-events-none" />
-
+    <section id="skills" className="py-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyan-300 text-xs font-semibold mb-3">
-            <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Technical Proficiency</span>
+        {/* Header + Filter Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+              Skills &amp; <span className="gradient-text-accent">Proficiency</span>
+            </h2>
+            <p className="text-slate-400 text-sm sm:text-base mt-2.5 max-w-xl">
+              Core engineering stack refined across production web applications, REST APIs, and 3D interactive UI.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
-            Skills &amp; <span className="gradient-text-cyan-purple">Capabilities</span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full mt-4" />
-          <p className="text-slate-400 text-sm mt-4 max-w-lg">
-            A snapshot of my core technical skills, built through real-world projects, internships, and continuous self-learning.
-          </p>
-        </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
-          {categories.map((cat) => {
-            const isActive = activeCategory === cat;
-            const config = cat !== 'All' ? CATEGORY_CONFIG[cat] : null;
-            const Icon = config?.icon;
-            return (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-all duration-300 flex items-center gap-2 ${
-                  isActive
-                    ? 'bg-gradient-to-r from-purple-600 to-cyan-600 text-white shadow-lg shadow-purple-600/30 scale-105'
-                    : 'bg-slate-900/80 hover:bg-slate-800 text-slate-400 border border-white/10 hover:border-white/20'
-                }`}
-              >
-                {Icon && <Icon className="w-4 h-4" />}
-                <span>{cat}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Skill Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filteredCategories.map((catGroup, idx) => {
-              const config = CATEGORY_CONFIG[catGroup.category] || CATEGORY_CONFIG['Tools & Libraries'];
+          <div className="flex flex-wrap items-center gap-2">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat;
               return (
-                <SkillCard
-                  key={catGroup.category}
-                  catGroup={catGroup}
-                  config={config}
-                />
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`relative px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? 'text-white font-semibold'
+                      : 'bg-[#0D1322]/85 hover:bg-[#141C33] text-slate-300 border border-white/[0.08]'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="skills-tab-pill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-indigo-600 -z-10"
+                    />
+                  )}
+                  {cat}
+                </button>
               );
             })}
           </div>
+        </div>
 
+        {/* Skills Workbench Grid */}
+        <div className={`grid grid-cols-1 ${filteredCategories.length > 1 ? 'lg:grid-cols-2' : ''} gap-6`}>
+          {filteredCategories.map((catGroup) => {
+            const config = CATEGORY_CONFIG[catGroup.category] || CATEGORY_CONFIG['Tools & Libraries'];
+            return (
+              <SkillWorkbench
+                key={catGroup.category}
+                catGroup={catGroup}
+                config={config}
+                reduceMotion={reduceMotion}
+              />
+            );
+          })}
+        </div>
       </div>
     </section>
   );

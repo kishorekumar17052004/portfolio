@@ -1,41 +1,44 @@
-import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
 export function MagneticButton({
   children,
   onClick,
-  className = "",
+  className = '',
   href,
   download,
   target,
   rel,
 }) {
   const ref = useRef(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const reduceMotion = useReducedMotion();
 
-  const handleMouseMove = (e) => {
-    if (!ref.current) return;
-    const { clientX, clientY } = e;
-    const { height, width, left, top } = ref.current.getBoundingClientRect();
-    const middleX = clientX - (left + width / 2);
-    const middleY = clientY - (top + height / 2);
-    setPosition({ x: middleX * 0.25, y: middleY * 0.25 });
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, { stiffness: 260, damping: 18, mass: 0.2 });
+  const springY = useSpring(y, { stiffness: 260, damping: 18, mass: 0.2 });
+
+  const handlePointerMove = (e) => {
+    if (reduceMotion || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const middleX = e.clientX - (rect.left + rect.width / 2);
+    const middleY = e.clientY - (rect.top + rect.height / 2);
+    x.set(middleX * 0.22);
+    y.set(middleY * 0.22);
   };
 
-  const handleMouseLeave = () => {
-    setPosition({ x: 0, y: 0 });
+  const handlePointerLeave = () => {
+    x.set(0);
+    y.set(0);
   };
-
-  const { x, y } = position;
 
   const content = (
     <motion.div
       ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      animate={{ x, y }}
-      transition={{ type: "spring", stiffness: 250, damping: 15, mass: 0.1 }}
-      className={`inline-block ${className}`}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={reduceMotion ? undefined : { x: springX, y: springY }}
+      className={`inline-flex items-center ${className}`}
     >
       {children}
     </motion.div>
@@ -49,5 +52,9 @@ export function MagneticButton({
     );
   }
 
-  return <button onClick={onClick}>{content}</button>;
+  return (
+    <button type="button" onClick={onClick}>
+      {content}
+    </button>
+  );
 }

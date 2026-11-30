@@ -1,65 +1,62 @@
-import { motion } from 'framer-motion';
-import { GraduationCap, Calendar, Award } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Award, Calendar, GraduationCap } from 'lucide-react';
 import { EDUCATION_LIST } from '../../data/portfolioData.js';
-import { TiltCard } from '../ui/TiltCard.jsx';
+
+function sanitizeText(value) {
+  return String(value || '').replace(/[—–]/g, '-');
+}
 
 export function EducationSection() {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section id="education" className="py-16 relative overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/50 border border-purple-500/30 text-purple-300 text-xs font-semibold mb-3">
-            <GraduationCap className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Academic Qualifications</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white">
-            Education <span className="gradient-text-cyan-purple">Background</span>
+        <div className="mb-10">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Academic <span className="gradient-text-accent">Education</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-full mt-4" />
         </div>
 
-        {/* Education Cards */}
-        <div className="grid grid-cols-1 gap-8">
+        <div className="space-y-5">
           {EDUCATION_LIST.map((edu, idx) => (
             <motion.div
               key={edu.degree}
-              initial={{ opacity: 0, y: 25 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              className="glass-card rounded-2xl p-6 sm:p-8 border border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-6"
             >
-              <TiltCard className="glass-card glass-card-hover rounded-2xl p-6 sm:p-8 border border-white/10 relative">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                  <div className="flex items-start gap-4">
-                    <div className="p-4 rounded-2xl bg-purple-900/40 border border-purple-500/30 text-purple-300 shrink-0">
-                      <GraduationCap className="w-8 h-8 text-cyan-400" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold text-white">{edu.degree}</h3>
-                      <h4 className="text-lg font-semibold text-purple-400 mt-1">{edu.institution}</h4>
-                      <p className="text-slate-300 text-sm font-light mt-2 max-w-2xl">{edu.details}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex md:flex-col items-start md:items-end justify-between md:justify-center gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-white/10 shrink-0">
-                    <div className="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-slate-300">
-                      <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-                      <span>{edu.period}</span>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-lg bg-gradient-to-r from-purple-600/30 to-cyan-600/30 border border-cyan-400/40 text-cyan-300">
-                      <Award className="w-3.5 h-3.5 text-cyan-400" />
-                      <span>{edu.cgpa}</span>
-                    </div>
-                  </div>
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center shrink-0">
+                  <GraduationCap className="w-6 h-6 text-sky-300" />
                 </div>
-              </TiltCard>
+                <div>
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                    {sanitizeText(edu.degree)}
+                  </h3>
+                  <p className="text-sm font-semibold text-sky-300 mt-1">{edu.institution}</p>
+                  <p className="text-slate-300 text-sm mt-2.5 max-w-xl leading-relaxed">
+                    {sanitizeText(edu.details)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex md:flex-col items-center md:items-end justify-between gap-2.5 pt-4 md:pt-0 border-t md:border-t-0 border-white/[0.07] shrink-0 font-mono">
+                <div className="inline-flex items-center gap-1.5 text-xs text-slate-200 px-3 py-1.5 rounded-lg bg-[#070B14] border border-white/[0.08]">
+                  <Calendar className="w-3.5 h-3.5 text-indigo-400" />
+                  <span>{sanitizeText(edu.period)}</span>
+                </div>
+
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/12 border border-emerald-400/25 text-emerald-300">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>{edu.cgpa}</span>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );

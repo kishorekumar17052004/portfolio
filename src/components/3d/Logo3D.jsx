@@ -45,8 +45,8 @@ function AbstractLogoScene() {
       <mesh ref={innerHexRef}>
         <cylinderGeometry args={[1, 1, 0.3, 6]} />
         <MeshWobbleMaterial
-          color="#7C3AED"
-          emissive="#5b21b6"
+          color="#6366F1"
+          emissive="#4338CA"
           emissiveIntensity={0.8}
           roughness={0.2}
           metalness={0.8}
@@ -60,9 +60,9 @@ function AbstractLogoScene() {
       <mesh scale={1.15}>
         <cylinderGeometry args={[1, 1, 0.35, 6]} />
         <meshStandardMaterial
-          color="#06B6D4"
+          color="#38BDF8"
           wireframe
-          emissive="#06B6D4"
+          emissive="#38BDF8"
           emissiveIntensity={0.6}
         />
       </mesh>
@@ -71,7 +71,7 @@ function AbstractLogoScene() {
       <mesh ref={shieldRef} scale={1.6}>
         <octahedronGeometry args={[1, 0]} />
         <meshPhysicalMaterial
-          color="#3B82F6"
+          color="#818CF8"
           transparent
           opacity={0.25}
           roughness={0.1}
@@ -81,29 +81,29 @@ function AbstractLogoScene() {
         />
       </mesh>
 
-      {/* Orbit Ring 1 (Cyan Neon) */}
+      {/* Orbit Ring 1 (Sky Blue) */}
       <mesh ref={ring1Ref}>
         <torusGeometry args={[2.0, 0.04, 16, 100]} />
         <meshStandardMaterial
-          color="#06B6D4"
-          emissive="#06B6D4"
+          color="#38BDF8"
+          emissive="#38BDF8"
           emissiveIntensity={0.9}
           roughness={0.1}
         />
       </mesh>
 
-      {/* Orbit Ring 2 (Purple Neon) */}
+      {/* Orbit Ring 2 (Indigo) */}
       <mesh ref={ring2Ref}>
         <torusGeometry args={[2.3, 0.03, 16, 100]} />
         <meshStandardMaterial
-          color="#a855f7"
-          emissive="#a855f7"
+          color="#818CF8"
+          emissive="#6366F1"
           emissiveIntensity={0.9}
           roughness={0.1}
         />
       </mesh>
 
-      {/* AI Neural Nodes Orbiting around the core */}
+      {/* Neural Nodes Orbiting around the core */}
       <group ref={nodesGroupRef}>
         {[0, 60, 120, 180, 240, 300].map((angle, idx) => {
           const rad = (angle * Math.PI) / 180;
@@ -114,8 +114,8 @@ function AbstractLogoScene() {
             <mesh key={idx} position={[x, (idx % 2 === 0 ? 0.4 : -0.4), z]}>
               <sphereGeometry args={[0.12, 16, 16]} />
               <meshStandardMaterial
-                color={idx % 2 === 0 ? "#38bdf8" : "#c084fc"}
-                emissive={idx % 2 === 0 ? "#38bdf8" : "#c084fc"}
+                color={idx % 2 === 0 ? "#38BDF8" : "#818CF8"}
+                emissive={idx % 2 === 0 ? "#0284C7" : "#6366F1"}
                 emissiveIntensity={1.2}
               />
             </mesh>
@@ -158,7 +158,7 @@ export function Logo3D({ className = "w-48 h-48" }) {
           </Float>
         </Canvas>
       ) : (
-        <div className="w-full h-full rounded-full bg-gradient-to-br from-purple-600/20 to-cyan-500/20" />
+        <div className="w-full h-full rounded-full bg-gradient-to-br from-indigo-500/10 to-sky-500/10" />
       )}
     </div>
   );
