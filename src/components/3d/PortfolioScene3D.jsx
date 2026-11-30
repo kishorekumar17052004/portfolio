@@ -3,80 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 
-const PARTICLE_COUNT = 1600;
 const SHARD_COUNT = 26;
-
-function StarfieldConstellation({ pointerRef, scrollProgress, reducedMotion }) {
-  const pointsRef = useRef(null);
-
-  const { geometry, material } = useMemo(() => {
-    const geo = new THREE.BufferGeometry();
-    const positions = new Float32Array(PARTICLE_COUNT * 3);
-    const colors = new Float32Array(PARTICLE_COUNT * 3);
-
-    const indigo = new THREE.Color('#6366F1');
-    const sky = new THREE.Color('#38BDF8');
-    const slate = new THREE.Color('#CBD5E1');
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const i3 = i * 3;
-      const radius = 5 + Math.random() * 19;
-      const theta = Math.random() * Math.PI * 2;
-      const y = (Math.random() - 0.5) * 28;
-
-      positions[i3] = Math.cos(theta) * radius;
-      positions[i3 + 1] = y;
-      positions[i3 + 2] = Math.sin(theta) * radius - 6;
-
-      const pick = i % 10;
-      const col = pick < 4 ? indigo : pick < 7 ? sky : slate;
-      colors[i3] = col.r;
-      colors[i3 + 1] = col.g;
-      colors[i3 + 2] = col.b;
-    }
-
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    const mat = new THREE.PointsMaterial({
-      size: 0.055,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.72,
-      sizeAttenuation: true,
-      depthWrite: false,
-    });
-
-    return { geometry: geo, material: mat };
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      geometry.dispose();
-      material.dispose();
-    };
-  }, [geometry, material]);
-
-  useFrame((state, delta) => {
-    if (!pointsRef.current || reducedMotion) return;
-    const clampedDelta = Math.min(delta, 0.05);
-    const scroll = scrollProgress ? scrollProgress.get() : 0;
-
-    pointsRef.current.rotation.y += clampedDelta * 0.025;
-    pointsRef.current.rotation.x = THREE.MathUtils.lerp(
-      pointsRef.current.rotation.x,
-      pointerRef.current.y * 0.12 + scroll * 0.35,
-      0.04
-    );
-    pointsRef.current.position.y = THREE.MathUtils.lerp(
-      pointsRef.current.position.y,
-      scroll * 4.5,
-      0.06
-    );
-  });
-
-  return <points ref={pointsRef} geometry={geometry} material={material} />;
-}
 
 function InstancedGeometricShards({ scrollProgress, reducedMotion }) {
   const meshRef = useRef(null);
@@ -372,12 +299,6 @@ export function PortfolioScene3D({
         <ambientLight intensity={0.45} />
         <directionalLight position={[6, 8, 6]} intensity={1.6} color="#6366F1" />
         <pointLight position={[-6, -4, 4]} intensity={1.4} color="#38BDF8" />
-
-        <StarfieldConstellation
-          pointerRef={pointerRef}
-          scrollProgress={scrollProgress}
-          reducedMotion={reducedMotion}
-        />
 
         <InstancedGeometricShards
           scrollProgress={scrollProgress}

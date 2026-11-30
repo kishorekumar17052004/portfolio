@@ -6,7 +6,6 @@ import {
   ExternalLink,
   FolderGit2,
   ShieldAlert,
-  Sparkles,
   Users,
   Workflow,
 } from 'lucide-react';
@@ -51,7 +50,7 @@ export function ProjectsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-indigo-300 text-xs font-mono mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
+              <FolderGit2 className="w-3.5 h-3.5" />
               <span>Featured Case Studies</span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">

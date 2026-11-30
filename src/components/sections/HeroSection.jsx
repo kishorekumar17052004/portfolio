@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Box, Eye, Mail, Sparkles, Zap } from 'lucide-react';
+import { ArrowRight, Box, Cpu, Eye, Mail, Zap } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData.js';
 import { TypingText } from '../ui/TypingText.jsx';
 import { TiltCard } from '../ui/TiltCard.jsx';
@@ -21,20 +21,14 @@ export function HeroSection({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column: Focused Editorial Intro (Max 4 text elements) */}
+          {/* Left Column: Focused Editorial Intro */}
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left"
           >
-            {/* 1. Eyebrow: Availability Signal */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-slate-300 mb-5 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Available for Full-time Roles &amp; Projects</span>
-            </div>
-
-            {/* 2. Headline + Kinetic Role */}
+            {/* Headline + Kinetic Role */}
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-3">
               Hi, I&apos;m{' '}
               <span className="gradient-text-accent">{PERSONAL_INFO.name}</span>
@@ -44,12 +38,12 @@ export function HeroSection({
               <TypingText titles={PERSONAL_INFO.typingTitles} />
             </div>
 
-            {/* 3. Concise Subtext (<= 20 words) */}
+            {/* Concise Subtext */}
             <p className="text-base sm:text-lg text-slate-300 max-w-xl mb-8 leading-relaxed">
               Building fast, scalable web applications with React, interactive 3D graphics, and the MERN Stack.
             </p>
 
-            {/* 4. Primary & Secondary CTAs */}
+            {/* Primary & Secondary CTAs */}
             <div className="flex flex-wrap items-center gap-3.5 justify-center lg:justify-start">
               <MagneticButton
                 onClick={onOpenResume}
@@ -92,25 +86,20 @@ export function HeroSection({
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-[#070A12] via-[#070A12]/15 to-transparent pointer-events-none"
                   />
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-2">
-                    <div>
-                      <p className="font-display font-bold text-base text-white leading-tight">
-                        {PERSONAL_INFO.name}
-                      </p>
-                      <p className="text-xs font-mono text-sky-300 mt-0.5">
-                        React / Node.js / Three.js
-                      </p>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono backdrop-blur-md whitespace-nowrap">
-                      Open to Work
-                    </span>
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5">
+                    <p className="font-display font-bold text-base text-white leading-tight">
+                      {PERSONAL_INFO.name}
+                    </p>
+                    <p className="text-xs font-mono text-sky-300 mt-0.5">
+                      React / Node.js / Three.js
+                    </p>
                   </div>
                 </div>
 
                 {/* Interactive 3D Stage Controls */}
                 <div className="mt-3 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 px-1">
                   <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                    <Cpu className="w-3.5 h-3.5 text-indigo-400" />
                     <span>3D Stage</span>
                   </span>
 

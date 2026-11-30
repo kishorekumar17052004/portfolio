@@ -31,13 +31,9 @@ export function Footer() {
             <p className="text-indigo-400 text-xs font-mono mb-3">
               Frontend &amp; MERN Stack Developer
             </p>
-            <p className="text-slate-400 text-xs leading-relaxed max-w-sm mb-4">
+            <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
               {PERSONAL_INFO.tagline}
             </p>
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span>Available for Full-time &amp; Freelance Roles</span>
-            </div>
           </div>
 
           {/* Navigation Column */}
