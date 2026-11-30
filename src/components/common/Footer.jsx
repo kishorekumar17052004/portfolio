@@ -20,9 +20,9 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative z-10 bg-[#05080F]/90 backdrop-blur-md border-t border-white/[0.08] pt-14 pb-10 text-slate-400">
+    <footer className="relative z-10 bg-[#05080F]/90 backdrop-blur-md border-t border-white/[0.08] py-14 text-slate-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* Identity Column */}
           <div className="md:col-span-5">
             <h2 className="text-white font-display font-bold text-lg mb-1 tracking-tight">
@@ -103,16 +103,6 @@ export function Footer() {
               <span>Back to Top</span>
             </button>
           </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="border-t border-white/[0.06] pt-6 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-slate-500 gap-2">
-          <p>
-            &copy; {new Date().getFullYear()} {PERSONAL_INFO.name}. Built with React, Three.js &amp; Tailwind CSS.
-          </p>
-          <p className="text-slate-500">
-            {PERSONAL_INFO.location}
-          </p>
         </div>
       </div>
     </footer>
