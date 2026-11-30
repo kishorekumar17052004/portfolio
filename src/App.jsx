@@ -44,8 +44,6 @@ export function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [shouldLoadResume, setShouldLoadResume] = useState(false);
   const [mount3D, setMount3D] = useState(false);
-  const [wireframeMode, setWireframeMode] = useState(false);
-  const [speedBoost, setSpeedBoost] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -86,11 +84,7 @@ export function App() {
       {/* Unified Single-Renderer 3D WebGL Scene */}
       {mount3D && (
         <Suspense fallback={null}>
-          <PortfolioScene3D
-            scrollProgress={scrollYProgress}
-            wireframeMode={wireframeMode}
-            speedBoost={speedBoost}
-          />
+          <PortfolioScene3D scrollProgress={scrollYProgress} />
         </Suspense>
       )}
 
@@ -104,13 +98,7 @@ export function App() {
       <Navbar onOpenResume={openResume} />
 
       <main className="relative z-10">
-        <HeroSection
-          onOpenResume={openResume}
-          wireframeMode={wireframeMode}
-          onToggleWireframe={() => setWireframeMode((prev) => !prev)}
-          speedBoost={speedBoost}
-          onToggleSpeedBoost={() => setSpeedBoost((prev) => !prev)}
-        />
+        <HeroSection onOpenResume={openResume} />
         <AboutSection onOpenResume={openResume} />
         <SkillsSection />
 

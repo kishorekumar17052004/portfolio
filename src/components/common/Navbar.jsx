@@ -100,7 +100,7 @@ export function Navbar({ onOpenResume }) {
               {PERSONAL_INFO.name}
             </span>
             <span className="text-[10px] font-mono tracking-wider text-slate-400 uppercase whitespace-nowrap">
-              Frontend / MERN
+              MERN Full Stack Developer
             </span>
           </div>
         </a>

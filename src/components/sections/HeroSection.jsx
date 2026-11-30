@@ -1,17 +1,11 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Box, Cpu, Eye, Mail, Zap } from 'lucide-react';
+import { ArrowRight, Eye, Mail } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData.js';
 import { TypingText } from '../ui/TypingText.jsx';
 import { TiltCard } from '../ui/TiltCard.jsx';
 import { MagneticButton } from '../common/MagneticButton.jsx';
 
-export function HeroSection({
-  onOpenResume,
-  wireframeMode = false,
-  onToggleWireframe,
-  speedBoost = false,
-  onToggleSpeedBoost,
-}) {
+export function HeroSection({ onOpenResume }) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -91,46 +85,8 @@ export function HeroSection({
                       {PERSONAL_INFO.name}
                     </p>
                     <p className="text-xs font-mono text-sky-300 mt-0.5">
-                      React / Node.js / Three.js
+                      MERN Full Stack Developer
                     </p>
-                  </div>
-                </div>
-
-                {/* Interactive 3D Stage Controls */}
-                <div className="mt-3 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 px-1">
-                  <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-                    <Cpu className="w-3.5 h-3.5 text-indigo-400" />
-                    <span>3D Stage</span>
-                  </span>
-
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={onToggleWireframe}
-                      aria-pressed={wireframeMode}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors cursor-pointer ${
-                        wireframeMode
-                          ? 'bg-indigo-600/30 border-indigo-400/50 text-indigo-200'
-                          : 'bg-white/[0.04] border-white/10 text-slate-300 hover:text-white'
-                      }`}
-                    >
-                      <Box className="w-3 h-3" />
-                      <span>Mesh</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={onToggleSpeedBoost}
-                      aria-pressed={speedBoost}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors cursor-pointer ${
-                        speedBoost
-                          ? 'bg-sky-500/25 border-sky-400/50 text-sky-200'
-                          : 'bg-white/[0.04] border-white/10 text-slate-300 hover:text-white'
-                      }`}
-                    >
-                      <Zap className="w-3 h-3" />
-                      <span>Orbit</span>
-                    </button>
                   </div>
                 </div>
               </TiltCard>

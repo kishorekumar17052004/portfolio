@@ -29,7 +29,7 @@ export function Footer() {
               {PERSONAL_INFO.name}
             </h2>
             <p className="text-indigo-400 text-xs font-mono mb-3">
-              Frontend &amp; MERN Stack Developer
+              MERN Full Stack Developer
             </p>
             <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
               {PERSONAL_INFO.tagline}
