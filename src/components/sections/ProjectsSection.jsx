@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   Activity,
+  BrainCircuit,
   CheckCircle2,
   ExternalLink,
   FolderGit2,
   ShieldAlert,
   Users,
-  Workflow,
 } from 'lucide-react';
 import { FEATURED_PROJECTS } from '../../data/portfolioData.js';
 import { TiltCard } from '../ui/TiltCard.jsx';
@@ -19,10 +19,10 @@ function sanitizeText(value) {
 
 function getProjectIcon(id) {
   switch (id) {
+    case 'papermind-ai':
+      return <BrainCircuit className="w-5 h-5 text-sky-300" />;
     case 'skillswap':
       return <Users className="w-5 h-5 text-indigo-300" />;
-    case 'devflow':
-      return <Workflow className="w-5 h-5 text-sky-300" />;
     case 'cyber-attack-detection':
       return <ShieldAlert className="w-5 h-5 text-cyan-300" />;
     case 'mediqueue':
@@ -36,7 +36,7 @@ export function ProjectsSection() {
   const [filter, setFilter] = useState('All');
   const reduceMotion = useReducedMotion();
 
-  const categories = ['All', 'Full Stack', 'Frontend', 'AI & Security'];
+  const categories = ['All', 'AI & Full Stack', 'AI & Security', 'Full Stack'];
 
   const filteredProjects = FEATURED_PROJECTS.filter((proj) => {
     if (filter === 'All') return true;
@@ -46,7 +46,7 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header (Eyebrow 2 of 3) */}
+        {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-indigo-300 text-xs font-mono mb-3">
@@ -57,7 +57,7 @@ export function ProjectsSection() {
               Selected <span className="gradient-text-accent">Projects</span>
             </h2>
             <p className="text-slate-400 max-w-xl text-sm sm:text-base mt-2.5">
-              Production web applications built with modular React architecture, cloud databases, and machine learning telemetry.
+              Ranked production applications spanning evidence-grounded AI RAG systems, cyber threat telemetry, and full-stack MERN platforms.
             </p>
           </div>
 
@@ -90,10 +90,12 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Asymmetric Case Studies Grid: First project spans full width when showing >= 3 projects */}
+        {/* Ranked Case Studies Grid: #1 Spotlight + 2-column grid + balanced #4 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
           {filteredProjects.map((project, idx) => {
-            const isSpotlight = idx === 0 && filteredProjects.length >= 3;
+            const isSpotlight =
+              (idx === 0 && filteredProjects.length >= 3) ||
+              (filteredProjects.length === 4 && idx === 3);
 
             return (
               <motion.div
@@ -114,9 +116,14 @@ export function ProjectsSection() {
                   >
                     {/* Main Info */}
                     <div className={isSpotlight ? 'lg:col-span-7' : ''}>
-                      <div className="flex items-center justify-between mb-5">
-                        <div className="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center">
-                          {getProjectIcon(project.id)}
+                      <div className="flex items-center justify-between mb-5 gap-3">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-11 h-11 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center">
+                            {getProjectIcon(project.id)}
+                          </div>
+                          <span className="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 text-[11px] font-mono font-semibold">
+                            Rank #{project.rank || idx + 1}
+                          </span>
                         </div>
                         <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/[0.09] text-slate-300">
                           {project.category}
@@ -143,25 +150,29 @@ export function ProjectsSection() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/[0.08]">
-                        <a
-                          href={project.liveDemo}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center justify-center gap-2 py-2.5 px-5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] rounded-xl transition-all whitespace-nowrap"
-                        >
-                          <span>Live Demo</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
+                        {project.liveDemo && (
+                          <a
+                            href={project.liveDemo}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center justify-center gap-2 py-2.5 px-5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] rounded-xl transition-all whitespace-nowrap"
+                          >
+                            <span>Live Demo</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
 
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center justify-center gap-2 py-2.5 px-5 text-xs font-semibold text-slate-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 rounded-xl transition-colors whitespace-nowrap"
-                        >
-                          <GithubIcon className="w-3.5 h-3.5 text-slate-300" />
-                          <span>Source Code</span>
-                        </a>
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center justify-center gap-2 py-2.5 px-5 text-xs font-semibold text-slate-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 rounded-xl transition-colors whitespace-nowrap"
+                          >
+                            <GithubIcon className="w-3.5 h-3.5 text-slate-300" />
+                            <span>Source Code</span>
+                          </a>
+                        )}
                       </div>
                     </div>
 

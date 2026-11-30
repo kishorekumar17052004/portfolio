@@ -20,48 +20,48 @@ export async function fetchGitHubRepos() {
     return [
       {
         id: 1,
-        name: "skillswap",
-        full_name: `${GITHUB_USERNAME}/skillswap`,
-        html_url: `https://github.com/${GITHUB_USERNAME}/skillswap`,
-        description: "A modern skill-sharing platform built with React, Firebase, and Tailwind CSS.",
+        name: "PaperMind-AI",
+        full_name: `${GITHUB_USERNAME}/PaperMind-AI`,
+        html_url: `https://github.com/${GITHUB_USERNAME}/PaperMind-AI`,
+        description: "Evidence-grounded AI research workspace with page-aware PDF extraction, Atlas Vector Search, and Gemini RAG citations.",
         stargazers_count: 5,
         forks_count: 2,
         language: "JavaScript",
         updated_at: new Date().toISOString(),
         pushed_at: new Date().toISOString(),
-        homepage: "https://skillswap-six-psi.vercel.app/",
+        homepage: "https://papermind-ai-nine.vercel.app",
         fork: false,
-        topics: ["react", "firebase", "tailwindcss", "vite"]
+        topics: ["react", "nodejs", "mongodb", "gemini-api"]
       },
       {
         id: 2,
-        name: "DevFlow",
-        full_name: `${GITHUB_USERNAME}/DevFlow`,
-        html_url: `https://github.com/${GITHUB_USERNAME}/DevFlow`,
-        description: "Developer productivity & workflow platform with modular UI architecture.",
-        stargazers_count: 4,
-        forks_count: 1,
+        name: "AI-Based-Cyber-Attack-Detection-Project",
+        full_name: `${GITHUB_USERNAME}/AI-Based-Cyber-Attack-Detection-Project`,
+        html_url: `https://github.com/${GITHUB_USERNAME}/AI-Based-Cyber-Attack-Detection-Project`,
+        description: "Real-time cyber threat detection using Random Forest ML model and REST API telemetry.",
+        stargazers_count: 6,
+        forks_count: 3,
         language: "JavaScript",
         updated_at: new Date().toISOString(),
         pushed_at: new Date().toISOString(),
-        homepage: "https://dev-flow-pi.vercel.app/",
+        homepage: "https://ai-based-cyber-attack-detection-pro.vercel.app",
         fork: false,
-        topics: ["react", "javascript", "context-api"]
+        topics: ["machine-learning", "react", "cybersecurity"]
       },
       {
         id: 3,
-        name: "AI-Based-Cyber-Attack-Detection",
-        full_name: `${GITHUB_USERNAME}/AI-Based-Cyber-Attack-Detection`,
-        html_url: `https://github.com/${GITHUB_USERNAME}/AI-Based-Cyber-Attack-Detection`,
-        description: "Real-time cyber threat detection using Random Forest ML model and Flask REST API.",
-        stargazers_count: 6,
-        forks_count: 3,
+        name: "QueueLess",
+        full_name: `${GITHUB_USERNAME}/QueueLess`,
+        html_url: `https://github.com/${GITHUB_USERNAME}/QueueLess`,
+        description: "Full-stack hospital token management system with department-wise queues and JWT RBAC.",
+        stargazers_count: 4,
+        forks_count: 1,
         language: "Python",
         updated_at: new Date().toISOString(),
         pushed_at: new Date().toISOString(),
-        homepage: "https://ai-based-cyber-attack-detection-pro.vercel.app/",
+        homepage: "https://queue-less-peach.vercel.app",
         fork: false,
-        topics: ["machine-learning", "flask", "react", "cybersecurity"]
+        topics: ["react", "nodejs", "mongodb", "jwt"]
       }
     ];
   }

@@ -21,11 +21,67 @@ export const PERSONAL_INFO = {
 
 export const FEATURED_PROJECTS = [
   {
+    id: "papermind-ai",
+    rank: 1,
+    title: "PaperMind AI",
+    description: "An evidence-grounded AI research workspace for exploring academic and scientific papers with page-aware PDF extraction, MongoDB Atlas Vector Search, verifiable page citations, and 6-part structured summaries.",
+    liveDemo: "https://papermind-ai-nine.vercel.app/",
+    githubUrl: "https://github.com/kishorekumar17052004/PaperMind-AI",
+    techStack: ["React", "Node.js", "Express.js", "MongoDB Atlas", "Google Gemini API", "LangChain.js", "Tailwind CSS"],
+    features: [
+      "Page-Aware PDF Ingestion & Chunking",
+      "MongoDB Atlas Vector Search (768d)",
+      "Evidence-Grounded RAG Chat & Citations",
+      "6-Part Structured Paper Summaries",
+      "JWT Auth & Private Research Library",
+      "Google Gemini Embeddings & Synthesis"
+    ],
+    featured: true,
+    category: "AI & Full Stack"
+  },
+  {
+    id: "cyber-attack-detection",
+    rank: 2,
+    title: "AI Based Real Time Cyber Attack Detection",
+    description: "Machine Learning powered cyber threat detection system capable of inspecting network traffic in real-time, predicting malicious vectors, and rendering visual telemetry inside an interactive dashboard.",
+    liveDemo: "https://ai-based-cyber-attack-detection-pro.vercel.app/",
+    githubUrl: "https://github.com/kishorekumar17052004/AI-Based-Cyber-Attack-Detection-Project",
+    techStack: ["React", "Python", "Flask", "Machine Learning", "Random Forest", "REST API", "Charts.js"],
+    features: [
+      "Real-Time Malicious Traffic Prediction",
+      "Threat Classification & Severity Scoring",
+      "Interactive Telemetry Dashboard",
+      "Prediction Analytics & Historical Logs",
+      "Role-Based Access & Anomaly Monitoring"
+    ],
+    featured: true,
+    category: "AI & Security"
+  },
+  {
+    id: "mediqueue",
+    rank: 3,
+    title: "Queue-Less - Hospital Token Management System",
+    description: "A full-stack hospital token management system to streamline department-wise patient queues and reduce manual queue handling with role-based authorization for Admin, Staff/Doctor, and Patient workflows.",
+    liveDemo: "https://medi-queue-4a2m.vercel.app/",
+    githubUrl: "https://github.com/kishorekumar17052004/QueueLess",
+    techStack: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "REST API"],
+    features: [
+      "Department-wise Patient Queues",
+      "Role-Based Access Control",
+      "JWT Authentication",
+      "RESTful API Integration",
+      "Real-time Token Generation"
+    ],
+    featured: true,
+    category: "Full Stack"
+  },
+  {
     id: "skillswap",
+    rank: 4,
     title: "SkillSwap",
     description: "A modern skill-sharing platform where users can teach, learn, connect with peers, manage request workflows, authenticate securely, and build professional learning communities.",
     liveDemo: "https://skillswap-six-psi.vercel.app/",
-    githubUrl: "https://github.com/kishorekumar17052004/skillswap",
+    githubUrl: null,
     techStack: ["React", "Firebase Auth", "Firestore", "Context API", "React Router", "Tailwind CSS", "Vite"],
     features: [
       "Authentication & Protected Routes",
@@ -34,57 +90,6 @@ export const FEATURED_PROJECTS = [
       "Instant Search & Category Filters",
       "Profile & Skill Request Management",
       "Responsive & High Performance UI"
-    ],
-    featured: true,
-    category: "Full Stack"
-  },
-  {
-    id: "devflow",
-    title: "DevFlow",
-    description: "Developer productivity platform built with React featuring reusable modular components, scalable architecture, dynamic layout modes, and fluid responsive design.",
-    liveDemo: "https://dev-flow-pi.vercel.app/",
-    githubUrl: "https://github.com/kishorekumar17052004/DevFlow",
-    techStack: ["React", "JavaScript", "Context API", "Vite", "CSS"],
-    features: [
-      "Modular Reusable Components",
-      "Developer Dashboard Analytics",
-      "Fluid Glassmorphism Responsive UI",
-      "Optimized State Management",
-      "Lightweight Fast Bundle Execution"
-    ],
-    featured: true,
-    category: "Frontend"
-  },
-  {
-    id: "cyber-attack-detection",
-    title: "AI Based Real Time Cyber Attack Detection",
-    description: "Machine Learning powered cyber threat detection system capable of inspecting network traffic in real-time, predicting malicious vectors, and rendering visual telemetry inside an interactive dashboard.",
-    liveDemo: "https://ai-based-cyber-attack-detection-pro.vercel.app/",
-    githubUrl: "https://github.com/kishorekumar17052004/AI-Based-Cyber-Attack-Detection",
-    techStack: ["React", "Python", "Flask", "Machine Learning", "Random Forest", "REST API", "Charts.js"],
-    features: [
-      "Real-Time Malicious Traffic Prediction",
-      "Threat Classification & Severity Scoring",
-      "Interactive Telemetry Dashboard",
-      "Prediction Analytics & Historical Logs",
-      "Modern Dark Cyberpunk Aesthetic UI"
-    ],
-    featured: true,
-    category: "AI & Security"
-  },
-  {
-    id: "mediqueue",
-    title: "Queue-Less – Hospital Token Management System",
-    description: "A full-stack hospital token management system to streamline department-wise patient queues and reduce manual queue handling with role-based authorization for Admin, Staff/Doctor, and Patient workflows.",
-    liveDemo: "https://medi-queue-4a2m.vercel.app/",
-    githubUrl: "https://github.com/kishorekumar17052004/Queue-Less",
-    techStack: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "REST API"],
-    features: [
-      "Department-wise Patient Queues",
-      "Role-Based Access Control",
-      "JWT Authentication",
-      "RESTful API Integration",
-      "Real-time Token Generation"
     ],
     featured: true,
     category: "Full Stack"
